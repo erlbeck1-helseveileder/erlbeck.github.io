@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosthold og spisevaner – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Kosthold og spisevaner</h1>
+  <div class="tool-intro"><p class="lead">Et kort kartleggingsskjema om hvordan du spiser i dag. Det gir oss et godt utgangspunkt for å finne ut hvor små endringer kan gi mest effekt.</p></div>
+
+  <h2>1. Slik spiser jeg i dag</h2>
+  <div class="card" data-section="Spisevaner">
+<div class="field"><label for="q1">1. Hvor mange måltider spiser du vanligvis om dagen?</label><select id="q1" data-label="1. Hvor mange måltider spiser du vanligvis om dagen?"><option value="">Velg …</option><option value="0">1–2</option><option value="1">3</option><option value="2">4–5</option><option value="3">Mer enn 5 / spiser hele tiden</option></select></div><div class="field"><label for="q2">2. Hvor ofte spiser du frokost?</label><select id="q2" data-label="2. Hvor ofte spiser du frokost?"><option value="">Velg …</option><option value="0">Sjelden</option><option value="1">Noen dager</option><option value="2">De fleste dager</option><option value="3">Hver dag</option></select></div><div class="field"><label for="q3">3. Hvor ofte spiser du grønnsaker, frukt eller bær?</label><select id="q3" data-label="3. Hvor ofte spiser du grønnsaker, frukt eller bær?"><option value="">Velg …</option><option value="0">Sjelden</option><option value="1">Noen ganger i uka</option><option value="2">1–2 ganger om dagen</option><option value="3">Til de fleste måltider</option></select></div><div class="field"><label for="q4">4. Hvor ofte spiser du fisk?</label><select id="q4" data-label="4. Hvor ofte spiser du fisk?"><option value="">Velg …</option><option value="0">Sjelden</option><option value="1">1 gang i uka</option><option value="2">2 ganger i uka</option><option value="3">3 eller flere ganger i uka</option></select></div><div class="field"><label for="q5">5. Hvor ofte velger du grove kornprodukter (grovt brød, havregryn, fullkorn)?</label><select id="q5" data-label="5. Hvor ofte velger du grove kornprodukter (grovt brød, havregryn, fullkorn)?"><option value="">Velg …</option><option value="0">Sjelden</option><option value="1">Noen ganger</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div><div class="field"><label for="q6">6. Hvor mye vann drikker du om dagen?</label><select id="q6" data-label="6. Hvor mye vann drikker du om dagen?"><option value="">Velg …</option><option value="0">Lite (under 3 glass)</option><option value="1">3–5 glass</option><option value="2">6–8 glass</option><option value="3">Mer enn 8 glass</option></select></div><div class="field"><label for="q7">7. Hvor ofte drikker du brus, saft eller energidrikk med sukker?</label><select id="q7" data-label="7. Hvor ofte drikker du brus, saft eller energidrikk med sukker?"><option value="">Velg …</option><option value="0">Hver dag</option><option value="1">Flere ganger i uka</option><option value="2">1 gang i uka</option><option value="3">Sjelden</option></select></div><div class="field"><label for="q8">8. Hvor ofte spiser du snacks, godteri eller kaker?</label><select id="q8" data-label="8. Hvor ofte spiser du snacks, godteri eller kaker?"><option value="">Velg …</option><option value="0">Hver dag</option><option value="1">Flere ganger i uka</option><option value="2">1 gang i uka</option><option value="3">Sjelden</option></select></div><div class="field"><label for="q9">9. Hvor ofte spiser du fordi du er stresset, lei deg eller kjeder deg?</label><select id="q9" data-label="9. Hvor ofte spiser du fordi du er stresset, lei deg eller kjeder deg?"><option value="">Velg …</option><option value="0">Ofte</option><option value="1">Av og til</option><option value="2">Sjelden</option><option value="3">Nesten aldri</option></select></div><div class="field"><label for="q10">10. Hvor ofte spiser du foran en skjerm?</label><select id="q10" data-label="10. Hvor ofte spiser du foran en skjerm?"><option value="">Velg …</option><option value="0">Nesten alltid</option><option value="1">Ofte</option><option value="2">Av og til</option><option value="3">Sjelden</option></select></div>
+    <div id="result" class="info" style="margin-top:14px"></div>
+  </div>
+  <h2>2. Det rundt maten</h2>
+  <div class="card" data-section="Det rundt maten">
+    <div class="field"><label for="o1">Hva er du fornøyd med i kostholdet ditt i dag?</label><textarea id="o1" rows="2"></textarea></div>
+    <div class="field"><label for="o2">Når på dagen er det vanskeligst å spise slik du ønsker?</label><textarea id="o2" rows="2"></textarea></div>
+    <div class="field"><label for="o3">Hva påvirker matvalgene dine mest? <span class="hint">Tid, økonomi, familie, energi, humør …</span></label><textarea id="o3" rows="2"></textarea></div>
+    <div class="field"><label for="o4">Allergier, intoleranser eller mat du ikke spiser</label><textarea id="o4" rows="2"></textarea></div>
+  </div>
+  <h2>3. Hva vil du endre?</h2>
+  <div class="card" data-section="Mål">
+    <div class="field"><label for="g1">Hvilket område over vil du starte med?</label><textarea id="g1" rows="2"></textarea></div>
+    <div class="field"><label for="g2">Mitt første lille steg <span class="hint">f.eks. «grønnsaker til middag 4 dager i uka»</span></label><input type="text" id="g2"></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const AREAS = ["Måltidsrytme", "Frokost", "Grønt", "Fisk", "Grove kornprodukter", "Vann", "Sukkerholdig drikke", "Snacks og søtt", "Følelsesstyrt spising", "Spising foran skjerm"];
+function res() {
+  const vals = AREAS.map((a, i) => document.getElementById("q" + (i + 1)).value);
+  const box = document.getElementById("result");
+  const n = vals.filter(v => v !== "").length;
+  if (n < AREAS.length) { box.innerHTML = `<p>Svar på alle spørsmålene for å se oversikten din (${n}/${AREAS.length}).</p>`; return ""; }
+  // svar 0–3 der 3 er mest gunstig; måltidsrytme: 3 og 4–5 er best
+  const score = vals.map((v, i) => i === 0 ? [0, 2, 3, 1][+v] : +v);
+  const strong = AREAS.filter((a, i) => score[i] >= 2), work = AREAS.filter((a, i) => score[i] <= 1);
+  box.innerHTML = `<p><b>Dette fungerer godt:</b> ${strong.length ? strong.join(", ") : "–"}</p><p><b>Her kan små endringer gi mye:</b> ${work.length ? work.join(", ") : "Du har gode vaner på alle områdene!"}</p><p class="note">Dette er en enkel oversikt til bruk i veiledningen, ikke en vurdering av kostholdet ditt.</p>`;
+  return "Fungerer godt: " + strong.join(", ") + "\nKan forbedres: " + work.join(", ");
+}
+Tool.init({ key: "kosthold-spisevaner", title: "Kosthold og spisevaner", onChange: res, summary: res });
+
+}
+</script>
+</body>
+</html>

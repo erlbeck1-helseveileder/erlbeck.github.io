@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosthold: 4 dagers registrering – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Kosthold: 4 dagers registrering</h1>
+  <div class="tool-intro"><p class="lead">En matdagbok som gir oversikt over hva, når og hvor mye du spiser, og hvordan det henger sammen med energien din.</p></div>
+
+  <div class="info"><p>Skriv ned alt du spiser og drikker i fire dager, gjerne tre hverdager og én helgedag. Skriv like etter at du har spist, så husker du det best. Vær ærlig. Dette er ikke en prøve. Det er et bilde av hverdagen din som vi bruker sammen.</p></div>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1</h3>
+    <div class="field"><label for="d1-date">Dato</label><input type="date" id="d1-date"></div>
+    <div style="display:grid;gap:8px"><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d1m1" style="font-weight:600;font-size:.92rem;padding-top:10px">Frokost</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d1m1t" aria-label="Frokost klokkeslett" data-label="Frokost kl."><textarea id="d1m1" rows="1" placeholder="Hva og hvor mye?" data-label="Frokost"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d1m2" style="font-weight:600;font-size:.92rem;padding-top:10px">Lunsj</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d1m2t" aria-label="Lunsj klokkeslett" data-label="Lunsj kl."><textarea id="d1m2" rows="1" placeholder="Hva og hvor mye?" data-label="Lunsj"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d1m3" style="font-weight:600;font-size:.92rem;padding-top:10px">Middag</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d1m3t" aria-label="Middag klokkeslett" data-label="Middag kl."><textarea id="d1m3" rows="1" placeholder="Hva og hvor mye?" data-label="Middag"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d1m4" style="font-weight:600;font-size:.92rem;padding-top:10px">Kveldsmat</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d1m4t" aria-label="Kveldsmat klokkeslett" data-label="Kveldsmat kl."><textarea id="d1m4" rows="1" placeholder="Hva og hvor mye?" data-label="Kveldsmat"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d1m5" style="font-weight:600;font-size:.92rem;padding-top:10px">Mellommåltider</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d1m5t" aria-label="Mellommåltider klokkeslett" data-label="Mellommåltider kl."><textarea id="d1m5" rows="1" placeholder="Hva og hvor mye?" data-label="Mellommåltider"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d1m6" style="font-weight:600;font-size:.92rem;padding-top:10px">Drikke</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d1m6t" aria-label="Drikke klokkeslett" data-label="Drikke kl."><textarea id="d1m6" rows="1" placeholder="Hva og hvor mye?" data-label="Drikke"></textarea></div></div></div>
+    <div class="two" style="margin-top:10px">
+      <div class="field range-field"><label for="d1-energy">Energi i løpet av dagen</label><input type="range" id="d1-energy" min="1" max="10" value="5"><output for="d1-energy"></output><div class="scale-ends"><span>lav</span><span>høy</span></div></div>
+      <div class="field"><label for="d1-note">Notater <span class="hint">Humør, sult, situasjoner som påvirket</span></label><textarea id="d1-note" rows="1"></textarea></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2</h3>
+    <div class="field"><label for="d2-date">Dato</label><input type="date" id="d2-date"></div>
+    <div style="display:grid;gap:8px"><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d2m1" style="font-weight:600;font-size:.92rem;padding-top:10px">Frokost</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d2m1t" aria-label="Frokost klokkeslett" data-label="Frokost kl."><textarea id="d2m1" rows="1" placeholder="Hva og hvor mye?" data-label="Frokost"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d2m2" style="font-weight:600;font-size:.92rem;padding-top:10px">Lunsj</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d2m2t" aria-label="Lunsj klokkeslett" data-label="Lunsj kl."><textarea id="d2m2" rows="1" placeholder="Hva og hvor mye?" data-label="Lunsj"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d2m3" style="font-weight:600;font-size:.92rem;padding-top:10px">Middag</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d2m3t" aria-label="Middag klokkeslett" data-label="Middag kl."><textarea id="d2m3" rows="1" placeholder="Hva og hvor mye?" data-label="Middag"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d2m4" style="font-weight:600;font-size:.92rem;padding-top:10px">Kveldsmat</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d2m4t" aria-label="Kveldsmat klokkeslett" data-label="Kveldsmat kl."><textarea id="d2m4" rows="1" placeholder="Hva og hvor mye?" data-label="Kveldsmat"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d2m5" style="font-weight:600;font-size:.92rem;padding-top:10px">Mellommåltider</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d2m5t" aria-label="Mellommåltider klokkeslett" data-label="Mellommåltider kl."><textarea id="d2m5" rows="1" placeholder="Hva og hvor mye?" data-label="Mellommåltider"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d2m6" style="font-weight:600;font-size:.92rem;padding-top:10px">Drikke</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d2m6t" aria-label="Drikke klokkeslett" data-label="Drikke kl."><textarea id="d2m6" rows="1" placeholder="Hva og hvor mye?" data-label="Drikke"></textarea></div></div></div>
+    <div class="two" style="margin-top:10px">
+      <div class="field range-field"><label for="d2-energy">Energi i løpet av dagen</label><input type="range" id="d2-energy" min="1" max="10" value="5"><output for="d2-energy"></output><div class="scale-ends"><span>lav</span><span>høy</span></div></div>
+      <div class="field"><label for="d2-note">Notater <span class="hint">Humør, sult, situasjoner som påvirket</span></label><textarea id="d2-note" rows="1"></textarea></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3</h3>
+    <div class="field"><label for="d3-date">Dato</label><input type="date" id="d3-date"></div>
+    <div style="display:grid;gap:8px"><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d3m1" style="font-weight:600;font-size:.92rem;padding-top:10px">Frokost</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d3m1t" aria-label="Frokost klokkeslett" data-label="Frokost kl."><textarea id="d3m1" rows="1" placeholder="Hva og hvor mye?" data-label="Frokost"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d3m2" style="font-weight:600;font-size:.92rem;padding-top:10px">Lunsj</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d3m2t" aria-label="Lunsj klokkeslett" data-label="Lunsj kl."><textarea id="d3m2" rows="1" placeholder="Hva og hvor mye?" data-label="Lunsj"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d3m3" style="font-weight:600;font-size:.92rem;padding-top:10px">Middag</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d3m3t" aria-label="Middag klokkeslett" data-label="Middag kl."><textarea id="d3m3" rows="1" placeholder="Hva og hvor mye?" data-label="Middag"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d3m4" style="font-weight:600;font-size:.92rem;padding-top:10px">Kveldsmat</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d3m4t" aria-label="Kveldsmat klokkeslett" data-label="Kveldsmat kl."><textarea id="d3m4" rows="1" placeholder="Hva og hvor mye?" data-label="Kveldsmat"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d3m5" style="font-weight:600;font-size:.92rem;padding-top:10px">Mellommåltider</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d3m5t" aria-label="Mellommåltider klokkeslett" data-label="Mellommåltider kl."><textarea id="d3m5" rows="1" placeholder="Hva og hvor mye?" data-label="Mellommåltider"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d3m6" style="font-weight:600;font-size:.92rem;padding-top:10px">Drikke</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d3m6t" aria-label="Drikke klokkeslett" data-label="Drikke kl."><textarea id="d3m6" rows="1" placeholder="Hva og hvor mye?" data-label="Drikke"></textarea></div></div></div>
+    <div class="two" style="margin-top:10px">
+      <div class="field range-field"><label for="d3-energy">Energi i løpet av dagen</label><input type="range" id="d3-energy" min="1" max="10" value="5"><output for="d3-energy"></output><div class="scale-ends"><span>lav</span><span>høy</span></div></div>
+      <div class="field"><label for="d3-note">Notater <span class="hint">Humør, sult, situasjoner som påvirket</span></label><textarea id="d3-note" rows="1"></textarea></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 4">
+    <h3>Dag 4</h3>
+    <div class="field"><label for="d4-date">Dato</label><input type="date" id="d4-date"></div>
+    <div style="display:grid;gap:8px"><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d4m1" style="font-weight:600;font-size:.92rem;padding-top:10px">Frokost</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d4m1t" aria-label="Frokost klokkeslett" data-label="Frokost kl."><textarea id="d4m1" rows="1" placeholder="Hva og hvor mye?" data-label="Frokost"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d4m2" style="font-weight:600;font-size:.92rem;padding-top:10px">Lunsj</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d4m2t" aria-label="Lunsj klokkeslett" data-label="Lunsj kl."><textarea id="d4m2" rows="1" placeholder="Hva og hvor mye?" data-label="Lunsj"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d4m3" style="font-weight:600;font-size:.92rem;padding-top:10px">Middag</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d4m3t" aria-label="Middag klokkeslett" data-label="Middag kl."><textarea id="d4m3" rows="1" placeholder="Hva og hvor mye?" data-label="Middag"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d4m4" style="font-weight:600;font-size:.92rem;padding-top:10px">Kveldsmat</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d4m4t" aria-label="Kveldsmat klokkeslett" data-label="Kveldsmat kl."><textarea id="d4m4" rows="1" placeholder="Hva og hvor mye?" data-label="Kveldsmat"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d4m5" style="font-weight:600;font-size:.92rem;padding-top:10px">Mellommåltider</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d4m5t" aria-label="Mellommåltider klokkeslett" data-label="Mellommåltider kl."><textarea id="d4m5" rows="1" placeholder="Hva og hvor mye?" data-label="Mellommåltider"></textarea></div></div><div class="two" style="grid-template-columns:5.5em 1fr"><label for="d4m6" style="font-weight:600;font-size:.92rem;padding-top:10px">Drikke</label><div style="display:grid;grid-template-columns:5.5em 1fr;gap:8px"><input type="time" id="d4m6t" aria-label="Drikke klokkeslett" data-label="Drikke kl."><textarea id="d4m6" rows="1" placeholder="Hva og hvor mye?" data-label="Drikke"></textarea></div></div></div>
+    <div class="two" style="margin-top:10px">
+      <div class="field range-field"><label for="d4-energy">Energi i løpet av dagen</label><input type="range" id="d4-energy" min="1" max="10" value="5"><output for="d4-energy"></output><div class="scale-ends"><span>lav</span><span>høy</span></div></div>
+      <div class="field"><label for="d4-note">Notater <span class="hint">Humør, sult, situasjoner som påvirket</span></label><textarea id="d4-note" rows="1"></textarea></div>
+    </div>
+  </div>
+  <h2>Refleksjon</h2>
+  <div class="card" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hva overrasket deg da du så tilbake på dagene?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Når var du mest og minst fornøyd med det du spiste?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+Tool.init({ key: "kosthold-4dager", title: "Kosthold: 4 dagers registrering" });
+}
+</script>
+</body>
+</html>

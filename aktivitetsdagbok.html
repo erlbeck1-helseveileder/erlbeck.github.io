@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktivitetsdagbok – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Aktivitetsdagbok</h1>
+  <div class="tool-intro"><p class="lead">Registrer aktiviteten din i sju dager og se hvor du står i forhold til anbefalingene. Det handler ikke om å prestere, men om å få oversikt.</p></div>
+
+  <div class="info"><p>Helsemyndighetene anbefaler voksne å være fysisk aktive minst 150–300 minutter med moderat intensitet i uka, eller 75–150 minutter med høy intensitet, i tillegg til styrketrening to ganger i uka. All bevegelse teller, og litt er bedre enn ingenting.</p></div>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1 <span class="calc" id="d1-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d1-date">Dato</label><input type="date" id="d1-date"></div>
+      <div class="field"><label for="d1-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d1-what"></div>
+      <div class="field"><label for="d1-min">Minutter</label><input type="number" id="d1-min"></div>
+      <div class="field"><label for="d1-int">Intensitet</label><select id="d1-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d1-steps">Skritt (hvis du måler)</label><input type="number" id="d1-steps"></div>
+      <div class="field range-field"><label for="d1-feel">Hvordan kjentes det?</label><input type="range" id="d1-feel" min="1" max="5" value="3"><output for="d1-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2 <span class="calc" id="d2-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d2-date">Dato</label><input type="date" id="d2-date"></div>
+      <div class="field"><label for="d2-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d2-what"></div>
+      <div class="field"><label for="d2-min">Minutter</label><input type="number" id="d2-min"></div>
+      <div class="field"><label for="d2-int">Intensitet</label><select id="d2-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d2-steps">Skritt (hvis du måler)</label><input type="number" id="d2-steps"></div>
+      <div class="field range-field"><label for="d2-feel">Hvordan kjentes det?</label><input type="range" id="d2-feel" min="1" max="5" value="3"><output for="d2-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3 <span class="calc" id="d3-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d3-date">Dato</label><input type="date" id="d3-date"></div>
+      <div class="field"><label for="d3-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d3-what"></div>
+      <div class="field"><label for="d3-min">Minutter</label><input type="number" id="d3-min"></div>
+      <div class="field"><label for="d3-int">Intensitet</label><select id="d3-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d3-steps">Skritt (hvis du måler)</label><input type="number" id="d3-steps"></div>
+      <div class="field range-field"><label for="d3-feel">Hvordan kjentes det?</label><input type="range" id="d3-feel" min="1" max="5" value="3"><output for="d3-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 4">
+    <h3>Dag 4 <span class="calc" id="d4-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d4-date">Dato</label><input type="date" id="d4-date"></div>
+      <div class="field"><label for="d4-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d4-what"></div>
+      <div class="field"><label for="d4-min">Minutter</label><input type="number" id="d4-min"></div>
+      <div class="field"><label for="d4-int">Intensitet</label><select id="d4-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d4-steps">Skritt (hvis du måler)</label><input type="number" id="d4-steps"></div>
+      <div class="field range-field"><label for="d4-feel">Hvordan kjentes det?</label><input type="range" id="d4-feel" min="1" max="5" value="3"><output for="d4-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 5">
+    <h3>Dag 5 <span class="calc" id="d5-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d5-date">Dato</label><input type="date" id="d5-date"></div>
+      <div class="field"><label for="d5-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d5-what"></div>
+      <div class="field"><label for="d5-min">Minutter</label><input type="number" id="d5-min"></div>
+      <div class="field"><label for="d5-int">Intensitet</label><select id="d5-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d5-steps">Skritt (hvis du måler)</label><input type="number" id="d5-steps"></div>
+      <div class="field range-field"><label for="d5-feel">Hvordan kjentes det?</label><input type="range" id="d5-feel" min="1" max="5" value="3"><output for="d5-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 6">
+    <h3>Dag 6 <span class="calc" id="d6-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d6-date">Dato</label><input type="date" id="d6-date"></div>
+      <div class="field"><label for="d6-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d6-what"></div>
+      <div class="field"><label for="d6-min">Minutter</label><input type="number" id="d6-min"></div>
+      <div class="field"><label for="d6-int">Intensitet</label><select id="d6-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d6-steps">Skritt (hvis du måler)</label><input type="number" id="d6-steps"></div>
+      <div class="field range-field"><label for="d6-feel">Hvordan kjentes det?</label><input type="range" id="d6-feel" min="1" max="5" value="3"><output for="d6-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <div class="card day" data-section="Dag 7">
+    <h3>Dag 7 <span class="calc" id="d7-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d7-date">Dato</label><input type="date" id="d7-date"></div>
+      <div class="field"><label for="d7-what">Aktivitet <span class="hint">gåtur, trening, hagearbeid …</span></label><input type="text" id="d7-what"></div>
+      <div class="field"><label for="d7-min">Minutter</label><input type="number" id="d7-min"></div>
+      <div class="field"><label for="d7-int">Intensitet</label><select id="d7-int" data-label="Intensitet"><option value="">Velg …</option><option value="1">Lett: kan synge</option><option value="2">Moderat: kan snakke, men ikke synge</option><option value="3">Hard: vanskelig å snakke</option></select></div>
+      <div class="field"><label for="d7-steps">Skritt (hvis du måler)</label><input type="number" id="d7-steps"></div>
+      <div class="field range-field"><label for="d7-feel">Hvordan kjentes det?</label><input type="range" id="d7-feel" min="1" max="5" value="3"><output for="d7-feel"></output><div class="scale-ends"><span>tungt</span><span>veldig godt</span></div></div>
+    </div>
+  </div>
+  <h2>Uka mi</h2>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div class="bars" id="goal" style="margin-top:14px"></div>
+    <p class="note">Minutter med hard intensitet teller dobbelt mot målet på 150 minutter.</p>
+  </div>
+  <div class="card" style="margin-top:14px" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hvilke aktiviteter ga deg mest glede?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hvor i uka kan du legge inn litt mer bevegelse?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+
+<script>
+{
+
+function sum() {
+  let tot = 0, mod = 0, hard = 0, steps = [], days = 0;
+  for (let i = 1; i <= 7; i++) {
+    const m = +document.getElementById("d" + i + "-min").value || 0, it = document.getElementById("d" + i + "-int").value, s = document.getElementById("d" + i + "-steps").value;
+    if (m) days++;
+    tot += m; if (it === "2") mod += m; if (it === "3") hard += m;
+    if (s) steps.push(+s);
+  }
+  const eq = mod + hard * 2;
+  document.getElementById("stats").innerHTML = `<div class="stat"><b>${days}/7</b><span>aktive dager</span></div><div class="stat"><b>${tot}</b><span>minutter totalt</span></div><div class="stat"><b>${steps.length ? Math.round(steps.reduce((a, b) => a + b, 0) / steps.length).toLocaleString("nb-NO") : "–"}</b><span>snitt skritt</span></div>`;
+  document.getElementById("goal").innerHTML = `<div class="bar-row"><span>Mot 150 min</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, eq / 150 * 100)}%"></div></div><span>${eq} min</span></div>`;
+  return `Aktive dager: ${days}/7\nMinutter totalt: ${tot}\nModerat + hard×2: ${eq} av 150 min`;
+}
+Tool.init({ key: "aktivitetsdagbok", title: "Aktivitetsdagbok", onChange: sum, summary: sum });
+
+}
+</script>
+</body>
+</html>

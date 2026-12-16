@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukeplan for trening – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Ukeplan for trening</h1>
+  <div class="tool-intro"><p class="lead">Velg nivået som passer deg, og kryss av dagene etter hvert som du gjennomfører dem. Start heller for lett enn for hardt. Det er kontinuiteten som gir resultater.</p></div>
+
+  <div class="mode-switch" id="lvl"></div>
+  <div class="card" id="plan" data-nosave></div>
+  <p class="note" style="margin-top:12px">Bytt gjerne om på dagene slik at det passer uka di. Det viktigste er å ha noen hviledager og å øke gradvis. Kjenner du smerter, svimmelhet eller tung pust ut over det vanlige, stopper du og snakker med legen.</p>
+  <h2>Mine notater</h2>
+  <div class="card" data-section="Notater">
+    <div class="field"><label for="n1">Hva fungerte denne uka?</label><textarea id="n1" rows="2"></textarea></div>
+    <div class="field"><label for="n2">Hva vil jeg justere?</label><textarea id="n2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+
+<script>
+{
+
+const L = {"Nivå 1: Kom i gang": [["Mandag", "Gåtur 20 min i rolig tempo"], ["Tirsdag", "Styrke hjemme, startnivå (ca. 20 min)"], ["Onsdag", "Hvile eller rolig strekk"], ["Torsdag", "Gåtur 20–25 min"], ["Fredag", "Styrke hjemme, startnivå"], ["Lørdag", "Tur i naturen i ditt tempo"], ["Søndag", "Hvile, pusteøvelser eller kveldsstrekk"]], "Nivå 2: Bygg videre": [["Mandag", "Styrke hjemme, videre nivå (30 min)"], ["Tirsdag", "Rask gange eller sykkel 30 min"], ["Onsdag", "Morgenstrekk og hvile"], ["Torsdag", "Styrke hjemme, videre nivå"], ["Fredag", "Intervallgange: 5 × 2 min raskt og 2 min rolig"], ["Lørdag", "Lengre tur 45–60 min"], ["Søndag", "Hvile eller yoga"]], "Nivå 3: Sterkere": [["Mandag", "Styrke, helkropp (40 min)"], ["Tirsdag", "Kondisjon: 30–40 min jogg, sykkel eller svømming"], ["Onsdag", "Yoga eller mobilitet 20 min"], ["Torsdag", "Styrke, helkropp"], ["Fredag", "Intervaller: 4 × 4 min hardt, 3 min rolig"], ["Lørdag", "Langtur 60+ min"], ["Søndag", "Hvile"]]};
+const KEY = "ukeplan-avkrysset";
+let done = Tool.store.get(KEY, {}), cur = Tool.store.get("ukeplan-niva", Object.keys(L)[0]);
+if (!L[cur]) cur = Object.keys(L)[0];
+function draw() {
+  document.getElementById("lvl").innerHTML = Object.keys(L).map(n => `<button type="button" class="${n === cur ? "on" : ""}">${n}</button>`).join("");
+  document.querySelectorAll("#lvl button").forEach(b => b.onclick = () => { cur = b.textContent; Tool.store.set("ukeplan-niva", cur); draw(); });
+  document.getElementById("plan").innerHTML = L[cur].map(([d, a], i) => `<label class="check" style="padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-k="${cur}|${i}" ${done[cur + "|" + i] ? "checked" : ""}> <span><b>${d}</b><br>${a}</span></label>`).join("") + `<p class="note" id="cnt"></p>`;
+  document.querySelectorAll("#plan input").forEach(c => c.onchange = () => { done[c.dataset.k] = c.checked; Tool.store.set(KEY, done); count(); });
+  count();
+}
+function count() { const n = L[cur].filter((_, i) => done[cur + "|" + i]).length; document.getElementById("cnt").textContent = `${n} av 7 dager gjennomført denne uka`; return cur + ": " + n + "/7 dager"; }
+draw();
+Tool.init({ key: "ukeplan", title: "Ukeplan for trening", summary: count });
+
+}
+</script>
+</body>
+</html>

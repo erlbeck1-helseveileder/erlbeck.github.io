@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enkel styrke hjemme – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Enkel styrke hjemme</h1>
+  <div class="tool-intro"><p class="lead">Et enkelt helkroppsprogram du kan gjøre i stua. Start på nivået «Start», og gå videre når det føles lett.</p></div>
+
+  <div class="card">
+    <h3>Programmet</h3>
+    <div class="habit-grid"><table><thead><tr><th>Øvelse</th><th>Start</th><th>Videre</th></tr></thead><tbody><tr><td style='text-align:left'>Knebøy (til stol)</td><td>2 × 8–10</td><td>3 × 12–15</td></tr><tr><td style='text-align:left'>Push-up mot vegg eller benk</td><td>2 × 8</td><td>3 × 10–12 på knær eller gulv</td></tr><tr><td style='text-align:left'>Seteløft</td><td>2 × 10</td><td>3 × 12, ett bein</td></tr><tr><td style='text-align:left'>Roing med strikk</td><td>2 × 10</td><td>3 × 12–15</td></tr><tr><td style='text-align:left'>Utfall bakover</td><td>2 × 6 per bein</td><td>3 × 10 per bein</td></tr><tr><td style='text-align:left'>Fuglehund</td><td>2 × 6 per side</td><td>3 × 8 per side, hold 3 sek</td></tr><tr><td style='text-align:left'>Planke</td><td>2 × 15–20 sek</td><td>3 × 30–45 sek</td></tr></tbody></table></div>
+    <p class="note">Gjør programmet 2–3 ganger i uka med minst én hviledag imellom. Varm opp med 5 minutter rask gange, marsj på stedet eller trappegang. Hvil 30–60 sekunder mellom settene. Siste repetisjonene skal kjennes, men teknikken skal holde. Se <a href="ovelsesbank.html">øvelsesbanken</a> for beskrivelser og varianter.</p>
+  </div>
+
+  <h2>Logg en økt</h2>
+  <div class="card" data-nosave>
+    <div class="two">
+      <div><label class="check" for="s-ex1"><input type="checkbox" id="s-ex1" data-label="Knebøy (til stol)"> Knebøy (til stol)</label><label class="check" for="s-ex2"><input type="checkbox" id="s-ex2" data-label="Push-up mot vegg eller benk"> Push-up mot vegg eller benk</label><label class="check" for="s-ex3"><input type="checkbox" id="s-ex3" data-label="Seteløft"> Seteløft</label><label class="check" for="s-ex4"><input type="checkbox" id="s-ex4" data-label="Roing med strikk"> Roing med strikk</label><label class="check" for="s-ex5"><input type="checkbox" id="s-ex5" data-label="Utfall bakover"> Utfall bakover</label><label class="check" for="s-ex6"><input type="checkbox" id="s-ex6" data-label="Fuglehund"> Fuglehund</label><label class="check" for="s-ex7"><input type="checkbox" id="s-ex7" data-label="Planke"> Planke</label></div>
+      <div>
+        <div class="field range-field"><label for="s-borg">Hvor anstrengende var økten? (Borg 0–10)</label><input type="range" id="s-borg" min="0" max="10" value="5"><output for="s-borg"></output><div class="scale-ends"><span>hvile</span><span>maks</span></div></div>
+        <div class="field range-field"><label for="s-energy">Energi etter økten</label><input type="range" id="s-energy" min="1" max="10" value="6"><output for="s-energy"></output><div class="scale-ends"><span>tom</span><span>full av energi</span></div></div>
+      </div>
+    </div>
+    <div class="field"><label for="s-note">Notater <span class="hint">Vekter, antall, hva gikk bra, hva var tungt</span></label><textarea id="s-note" rows="1"></textarea></div>
+    <button class="btn" id="add" type="button">Lagre økten</button>
+  </div>
+  <h2>Mine økter</h2>
+  <div class="card"><div class="stats" id="stats"></div><div id="log" style="margin-top:12px"></div></div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+
+<script>
+{
+
+const EX = ["Knebøy (til stol)", "Push-up mot vegg eller benk", "Seteløft", "Roing med strikk", "Utfall bakover", "Fuglehund", "Planke"];
+const log = Tool.list({
+  key: "styrke-hjemme", title: "Økter", listEl: document.getElementById("log"),
+  fields: EX.map((_, i) => "s-ex" + (i + 1)).concat(["s-borg", "s-energy", "s-note"]),
+  render: (it, e) => { const done = EX.filter((_, i) => it["s-ex" + (i + 1)]).length;
+    return `<p><b>${done} av ${EX.length} øvelser</b> · anstrengelse ${e(it["s-borg"])}/10 · energi etter ${e(it["s-energy"])}/10</p>` + (it["s-note"] ? `<p>${e(it["s-note"])}</p>` : ""); },
+  onChange: items => { document.getElementById("stats").innerHTML = `<div class="stat"><b>${items.length}</b><span>økter logget</span></div>`; }
+});
+document.getElementById("add").onclick = () => log.add();
+Tool.init({ key: "styrke-hjemme", title: "Enkel styrke hjemme" });
+
+}
+</script>
+</body>
+</html>

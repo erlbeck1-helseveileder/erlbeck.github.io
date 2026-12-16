@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusteøvelser – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Pusteøvelser</h1>
+  <div class="tool-intro"><p class="lead">Pusten er det raskeste verktøyet du har for å roe ned kroppen. Velg en øvelse, sett en tid og følg sirkelen.</p></div>
+
+  <div id="breath"></div>
+  <div class="card" style="margin-top:18px">
+    <h3>Slik gjør du</h3>
+    <p>Sett deg eller legg deg godt til rette. Følg sirkelen: Den vokser når du puster inn, og krymper når du puster ut. Pust rolig og uten å presse. Hvis du blir svimmel, går du tilbake til vanlig pust.</p>
+  </div>
+
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script src="assets/player.js"></script>
+<script>
+{
+Player.breath(document.getElementById('breath'), { patterns: {"Rolig pust": [["Pust inn", 4, 1], ["Pust ut", 6, 0.45]], "Firkantpust": [["Pust inn", 4, 1], ["Hold", 4, 1], ["Pust ut", 4, 0.45], ["Hold", 4, 0.45]], "Magepust": [["Pust inn", 5, 1], ["Pust ut", 5, 0.45]]}, desc: {"Rolig pust": "Pust inn gjennom nesen i 4 sekunder og ut i 6. En lengre utpust roer ned nervesystemet. Fin før søvn eller når du kjenner uro.", "Firkantpust": "Pust inn, hold, pust ut og hold, 4 sekunder hver. Gir ro og fokus. Fin før et møte eller en vanskelig samtale.", "Magepust": "Legg en hånd på magen. Kjenn at magen hever seg når du puster inn, og senker seg når du puster ut. Skuldrene er avslappet."} });
+}
+</script>
+</body>
+</html>

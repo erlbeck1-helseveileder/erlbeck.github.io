@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Måltidsinnhold: tallerkenmodellen – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Måltidsinnhold: tallerkenmodellen</h1>
+  <div class="tool-intro"><p class="lead">Tallerkenmodellen er en enkel måte å sette sammen balanserte måltider på, uten å telle kalorier.</p></div>
+
+  <div class="card plate-card">
+    <svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Tallerkenmodellen" style="max-width:100%">
+  <circle cx="110" cy="110" r="104" fill="#fff" stroke="#dfe5e2" stroke-width="4"/>
+  <path d="M110 110 L110 16 A94 94 0 0 0 110 204 Z" fill="#5fa83a" fill-opacity=".85"/>
+  <path d="M110 110 L110 16 A94 94 0 0 1 204 110 Z" fill="#c4506f" fill-opacity=".8"/>
+  <path d="M110 110 L204 110 A94 94 0 0 1 110 204 Z" fill="#e9b417" fill-opacity=".85"/>
+  <text x="62" y="114" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Grønnsaker</text>
+  <text x="150" y="80" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Protein</text>
+  <text x="150" y="150" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">Karbohydrat</text>
+</svg>
+    <div>
+      <p><b>Halve tallerkenen:</b> grønnsaker, salat eller frukt og bær</p>
+      <p><b>En fjerdedel:</b> protein, som fisk, kylling, egg, kjøtt, bønner eller linser</p>
+      <p><b>En fjerdedel:</b> karbohydrater, gjerne grove, som poteter, fullkornsris, pasta eller brød</p>
+      <p class="note">Modellen er en enkel huskeregel, ikke en fasit. Den kan tilpasses behovene dine.</p>
+    </div>
+  </div>
+  <h2>Tre dager med tallerkenmodellen</h2>
+  <p class="note">Kryss av for det som var med i hvert måltid.</p>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1 <span class="calc" id="d1-calc"></span></h3>
+    <div class="habit-grid"><table><thead><tr><th></th><th>½ grønnsaker</th><th>¼ protein</th><th>¼ karbohydrater</th><th>Vann til maten</th></tr></thead><tbody><tr><td>Frokost</td><td><input type="checkbox" id="d1Froveg" aria-label="Frokost ½ grønnsaker" data-label="Frokost: ½ grønnsaker"></td><td><input type="checkbox" id="d1Fropro" aria-label="Frokost ¼ protein" data-label="Frokost: ¼ protein"></td><td><input type="checkbox" id="d1Frocarb" aria-label="Frokost ¼ karbohydrater" data-label="Frokost: ¼ karbohydrater"></td><td><input type="checkbox" id="d1Frovann" aria-label="Frokost Vann til maten" data-label="Frokost: Vann til maten"></td></tr><tr><td>Lunsj</td><td><input type="checkbox" id="d1Lunveg" aria-label="Lunsj ½ grønnsaker" data-label="Lunsj: ½ grønnsaker"></td><td><input type="checkbox" id="d1Lunpro" aria-label="Lunsj ¼ protein" data-label="Lunsj: ¼ protein"></td><td><input type="checkbox" id="d1Luncarb" aria-label="Lunsj ¼ karbohydrater" data-label="Lunsj: ¼ karbohydrater"></td><td><input type="checkbox" id="d1Lunvann" aria-label="Lunsj Vann til maten" data-label="Lunsj: Vann til maten"></td></tr><tr><td>Middag</td><td><input type="checkbox" id="d1Midveg" aria-label="Middag ½ grønnsaker" data-label="Middag: ½ grønnsaker"></td><td><input type="checkbox" id="d1Midpro" aria-label="Middag ¼ protein" data-label="Middag: ¼ protein"></td><td><input type="checkbox" id="d1Midcarb" aria-label="Middag ¼ karbohydrater" data-label="Middag: ¼ karbohydrater"></td><td><input type="checkbox" id="d1Midvann" aria-label="Middag Vann til maten" data-label="Middag: Vann til maten"></td></tr><tr><td>Kveldsmat</td><td><input type="checkbox" id="d1Kveveg" aria-label="Kveldsmat ½ grønnsaker" data-label="Kveldsmat: ½ grønnsaker"></td><td><input type="checkbox" id="d1Kvepro" aria-label="Kveldsmat ¼ protein" data-label="Kveldsmat: ¼ protein"></td><td><input type="checkbox" id="d1Kvecarb" aria-label="Kveldsmat ¼ karbohydrater" data-label="Kveldsmat: ¼ karbohydrater"></td><td><input type="checkbox" id="d1Kvevann" aria-label="Kveldsmat Vann til maten" data-label="Kveldsmat: Vann til maten"></td></tr></tbody></table></div>
+    <div class="field"><label for="d1-note">Notater <span class="hint">Hva var lett, hva var vanskelig?</span></label><textarea id="d1-note" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2 <span class="calc" id="d2-calc"></span></h3>
+    <div class="habit-grid"><table><thead><tr><th></th><th>½ grønnsaker</th><th>¼ protein</th><th>¼ karbohydrater</th><th>Vann til maten</th></tr></thead><tbody><tr><td>Frokost</td><td><input type="checkbox" id="d2Froveg" aria-label="Frokost ½ grønnsaker" data-label="Frokost: ½ grønnsaker"></td><td><input type="checkbox" id="d2Fropro" aria-label="Frokost ¼ protein" data-label="Frokost: ¼ protein"></td><td><input type="checkbox" id="d2Frocarb" aria-label="Frokost ¼ karbohydrater" data-label="Frokost: ¼ karbohydrater"></td><td><input type="checkbox" id="d2Frovann" aria-label="Frokost Vann til maten" data-label="Frokost: Vann til maten"></td></tr><tr><td>Lunsj</td><td><input type="checkbox" id="d2Lunveg" aria-label="Lunsj ½ grønnsaker" data-label="Lunsj: ½ grønnsaker"></td><td><input type="checkbox" id="d2Lunpro" aria-label="Lunsj ¼ protein" data-label="Lunsj: ¼ protein"></td><td><input type="checkbox" id="d2Luncarb" aria-label="Lunsj ¼ karbohydrater" data-label="Lunsj: ¼ karbohydrater"></td><td><input type="checkbox" id="d2Lunvann" aria-label="Lunsj Vann til maten" data-label="Lunsj: Vann til maten"></td></tr><tr><td>Middag</td><td><input type="checkbox" id="d2Midveg" aria-label="Middag ½ grønnsaker" data-label="Middag: ½ grønnsaker"></td><td><input type="checkbox" id="d2Midpro" aria-label="Middag ¼ protein" data-label="Middag: ¼ protein"></td><td><input type="checkbox" id="d2Midcarb" aria-label="Middag ¼ karbohydrater" data-label="Middag: ¼ karbohydrater"></td><td><input type="checkbox" id="d2Midvann" aria-label="Middag Vann til maten" data-label="Middag: Vann til maten"></td></tr><tr><td>Kveldsmat</td><td><input type="checkbox" id="d2Kveveg" aria-label="Kveldsmat ½ grønnsaker" data-label="Kveldsmat: ½ grønnsaker"></td><td><input type="checkbox" id="d2Kvepro" aria-label="Kveldsmat ¼ protein" data-label="Kveldsmat: ¼ protein"></td><td><input type="checkbox" id="d2Kvecarb" aria-label="Kveldsmat ¼ karbohydrater" data-label="Kveldsmat: ¼ karbohydrater"></td><td><input type="checkbox" id="d2Kvevann" aria-label="Kveldsmat Vann til maten" data-label="Kveldsmat: Vann til maten"></td></tr></tbody></table></div>
+    <div class="field"><label for="d2-note">Notater <span class="hint">Hva var lett, hva var vanskelig?</span></label><textarea id="d2-note" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3 <span class="calc" id="d3-calc"></span></h3>
+    <div class="habit-grid"><table><thead><tr><th></th><th>½ grønnsaker</th><th>¼ protein</th><th>¼ karbohydrater</th><th>Vann til maten</th></tr></thead><tbody><tr><td>Frokost</td><td><input type="checkbox" id="d3Froveg" aria-label="Frokost ½ grønnsaker" data-label="Frokost: ½ grønnsaker"></td><td><input type="checkbox" id="d3Fropro" aria-label="Frokost ¼ protein" data-label="Frokost: ¼ protein"></td><td><input type="checkbox" id="d3Frocarb" aria-label="Frokost ¼ karbohydrater" data-label="Frokost: ¼ karbohydrater"></td><td><input type="checkbox" id="d3Frovann" aria-label="Frokost Vann til maten" data-label="Frokost: Vann til maten"></td></tr><tr><td>Lunsj</td><td><input type="checkbox" id="d3Lunveg" aria-label="Lunsj ½ grønnsaker" data-label="Lunsj: ½ grønnsaker"></td><td><input type="checkbox" id="d3Lunpro" aria-label="Lunsj ¼ protein" data-label="Lunsj: ¼ protein"></td><td><input type="checkbox" id="d3Luncarb" aria-label="Lunsj ¼ karbohydrater" data-label="Lunsj: ¼ karbohydrater"></td><td><input type="checkbox" id="d3Lunvann" aria-label="Lunsj Vann til maten" data-label="Lunsj: Vann til maten"></td></tr><tr><td>Middag</td><td><input type="checkbox" id="d3Midveg" aria-label="Middag ½ grønnsaker" data-label="Middag: ½ grønnsaker"></td><td><input type="checkbox" id="d3Midpro" aria-label="Middag ¼ protein" data-label="Middag: ¼ protein"></td><td><input type="checkbox" id="d3Midcarb" aria-label="Middag ¼ karbohydrater" data-label="Middag: ¼ karbohydrater"></td><td><input type="checkbox" id="d3Midvann" aria-label="Middag Vann til maten" data-label="Middag: Vann til maten"></td></tr><tr><td>Kveldsmat</td><td><input type="checkbox" id="d3Kveveg" aria-label="Kveldsmat ½ grønnsaker" data-label="Kveldsmat: ½ grønnsaker"></td><td><input type="checkbox" id="d3Kvepro" aria-label="Kveldsmat ¼ protein" data-label="Kveldsmat: ¼ protein"></td><td><input type="checkbox" id="d3Kvecarb" aria-label="Kveldsmat ¼ karbohydrater" data-label="Kveldsmat: ¼ karbohydrater"></td><td><input type="checkbox" id="d3Kvevann" aria-label="Kveldsmat Vann til maten" data-label="Kveldsmat: Vann til maten"></td></tr></tbody></table></div>
+    <div class="field"><label for="d3-note">Notater <span class="hint">Hva var lett, hva var vanskelig?</span></label><textarea id="d3-note" rows="1"></textarea></div>
+  </div>
+  <h2>Oppsummering</h2>
+  <div class="card"><div class="bars" id="sum"></div></div>
+  <div class="card" style="margin-top:14px" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hvilken del av tallerkenen er lettest og vanskeligst å få til?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hva kan gjøre det enklere? <span class="hint">Handleliste, ferdigkuttede grønnsaker, middagsplan …</span></label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const K = ["veg", "pro", "carb", "vann"], N = {veg: "Grønnsaker", pro: "Protein", carb: "Karbohydrater", vann: "Vann"}, M = ["Fro", "Lun", "Mid", "Kve"];
+function sum() {
+  const tot = {}; let lines = [];
+  for (let i = 1; i <= 3; i++) {
+    let c = 0;
+    M.forEach(m => K.forEach(k => { if (document.getElementById(`d${i}${m}${k}`).checked) { c++; tot[k] = (tot[k] || 0) + 1; } }));
+    document.getElementById(`d${i}-calc`).textContent = c ? c + " av 16 kryss" : "";
+  }
+  document.getElementById("sum").innerHTML = K.map(k => `<div class="bar-row"><span>${N[k]}</span><div class="bar-track"><div class="bar-fill" style="width:${(tot[k] || 0) / 12 * 100}%"></div></div><span>${tot[k] || 0}/12</span></div>`).join("");
+  return K.map(k => N[k] + ": " + (tot[k] || 0) + "/12 måltider").join("\n");
+}
+Tool.init({ key: "maltidsinnhold", title: "Tallerkenmodellen", onChange: sum, summary: sum });
+
+}
+</script>
+</body>
+</html>

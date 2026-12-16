@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borg-skala: opplevd anstrengelse – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Borg-skala: opplevd anstrengelse</h1>
+  <div class="tool-intro"><p class="lead">En enkel skala fra 0 til 10 for hvor hardt du opplever at du jobber. Den hjelper deg å trene på riktig nivå og å se fremgang over tid.</p></div>
+
+  <div class="card"><div class="bars"><div class="bar-row" style="grid-template-columns:2em 1fr"><b>0</b><div style="background:#5fa83a;color:#fff;border-radius:8px;padding:4px 10px"><b>Ingenting</b> · Hvile</div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>1</b><div style="background:#5fa83a;color:#fff;border-radius:8px;padding:4px 10px"><b>Svært lett</b></div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>2</b><div style="background:#8cbf4a;color:#fff;border-radius:8px;padding:4px 10px"><b>Lett</b> · Rolig gange</div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>3</b><div style="background:#b9c94a;color:#fff;border-radius:8px;padding:4px 10px"><b>Moderat</b> · Du kan snakke helt fint</div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>4</b><div style="background:#e9b417;color:#fff;border-radius:8px;padding:4px 10px"><b>Litt anstrengende</b></div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>5</b><div style="background:#e9a017;color:#fff;border-radius:8px;padding:4px 10px"><b>Anstrengende</b> · Du puster tydelig tyngre</div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>6</b><div style="background:#ea8a17;color:#fff;border-radius:8px;padding:4px 10px"><b></b></div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>7</b><div style="background:#ea6a10;color:#fff;border-radius:8px;padding:4px 10px"><b>Svært anstrengende</b> · Vanskelig å snakke i hele setninger</div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>8</b><div style="background:#d9503a;color:#fff;border-radius:8px;padding:4px 10px"><b></b></div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>9</b><div style="background:#c4506f;color:#fff;border-radius:8px;padding:4px 10px"><b></b> · Nesten maks</div></div><div class="bar-row" style="grid-template-columns:2em 1fr"><b>10</b><div style="background:#a33a5a;color:#fff;border-radius:8px;padding:4px 10px"><b>Maksimalt</b> · Det hardeste du kan tenke deg</div></div></div></div>
+  <p class="note">Skalaen beskriver hvor anstrengende du opplever aktiviteten, i hele kroppen og i pusten. Det finnes ingen riktige eller gale svar. Det er din opplevelse som teller.</p>
+  <h2>Logg en aktivitet</h2>
+  <div class="card" data-nosave>
+    <div class="two">
+      <div class="field"><label for="b-what">Aktivitet</label><input type="text" id="b-what"></div>
+      <div class="field"><label for="b-min">Varighet (minutter)</label><input type="number" id="b-min"></div>
+    </div>
+    <div class="field range-field"><label for="b-val">Opplevd anstrengelse (0–10)</label><input type="range" id="b-val" min="0" max="10" value="4"><output for="b-val"></output><div class="scale-ends"><span>ingenting</span><span>maksimalt</span></div></div>
+    <div class="field"><label for="b-note">Notater <span class="hint">Pust, smerter, energi før og etter</span></label><textarea id="b-note" rows="1"></textarea></div>
+    <button class="btn" id="add" type="button">Legg til</button>
+  </div>
+  <h2>Min logg</h2>
+  <div class="card"><div class="stats" id="stats"></div><div id="log" style="margin-top:12px"></div></div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+
+<script>
+{
+
+const log = Tool.list({
+  key: "borg", title: "Aktiviteter", listEl: document.getElementById("log"),
+  fields: ["b-what", "b-min", "b-val", "b-note"],
+  render: (it, e) => `<p><b>${e(it["b-what"] || "Aktivitet")}</b>${it["b-min"] ? " · " + e(it["b-min"]) + " min" : ""} · Borg <b>${e(it["b-val"])}</b>/10</p>` + (it["b-note"] ? `<p>${e(it["b-note"])}</p>` : ""),
+  onChange: items => { const n = items.length; document.getElementById("stats").innerHTML = `<div class="stat"><b>${n}</b><span>aktiviteter</span></div><div class="stat"><b>${n ? (items.reduce((s, x) => s + +x["b-val"], 0) / n).toFixed(1) : "–"}</b><span>snitt anstrengelse</span></div>`; }
+});
+document.getElementById("add").onclick = () => log.add();
+Tool.init({ key: "borg", title: "Borg-skala: opplevd anstrengelse" });
+
+}
+</script>
+</body>
+</html>

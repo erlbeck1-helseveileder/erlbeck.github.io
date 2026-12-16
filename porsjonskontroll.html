@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porsjonskontroll: håndmodellen – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Porsjonskontroll: håndmodellen</h1>
+  <div class="tool-intro"><p class="lead">Du trenger ikke vekt eller app for å få oversikt over porsjonene dine. Hånden din er alltid med, og den passer til akkurat din kropp.</p></div>
+
+  <div class="stats"><div class="stat"><b style="font-size:1.1rem">✋ Håndflate</b><span><b>Protein</b><br>Størrelsen og tykkelsen på håndflaten din</span></div><div class="stat"><b style="font-size:1.1rem">✊ Knyttneve</b><span><b>Grønnsaker</b><br>En knyttneve per porsjon</span></div><div class="stat"><b style="font-size:1.1rem">🤲 Kupet hånd</b><span><b>Karbohydrater</b><br>Det du får plass til i en kupet hånd</span></div><div class="stat"><b style="font-size:1.1rem">👍 Tommel</b><span><b>Fett</b><br>Smør, olje, nøtter, ost: størrelsen på tommelen</span></div></div>
+  <p class="note" style="margin-top:12px">Hånden din følger kroppen din. Større personer har gjerne større hender og trenger litt mer mat. Et vanlig utgangspunkt per hovedmåltid er 1–2 håndflater protein, 1–2 knyttnever grønnsaker, 1–2 kupede hender karbohydrater og 1–2 tomler fett. Vi tilpasser det sammen.</p>
+  <h2>Tre dager med håndmodellen</h2>
+  <p class="note">Skriv hvor mange porsjoner du spiste totalt av hver gruppe i løpet av dagen.</p>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1</h3>
+    <div class="two"><div class="field"><label for="d1pro">Protein (antall)</label><input type="number" id="d1pro"></div><div class="field"><label for="d1veg">Grønnsaker (antall)</label><input type="number" id="d1veg"></div><div class="field"><label for="d1carb">Karbohydrater (antall)</label><input type="number" id="d1carb"></div><div class="field"><label for="d1fat">Fett (antall)</label><input type="number" id="d1fat"></div></div>
+    <div class="field"><label for="d1-note">Notater</label><textarea id="d1-note" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2</h3>
+    <div class="two"><div class="field"><label for="d2pro">Protein (antall)</label><input type="number" id="d2pro"></div><div class="field"><label for="d2veg">Grønnsaker (antall)</label><input type="number" id="d2veg"></div><div class="field"><label for="d2carb">Karbohydrater (antall)</label><input type="number" id="d2carb"></div><div class="field"><label for="d2fat">Fett (antall)</label><input type="number" id="d2fat"></div></div>
+    <div class="field"><label for="d2-note">Notater</label><textarea id="d2-note" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3</h3>
+    <div class="two"><div class="field"><label for="d3pro">Protein (antall)</label><input type="number" id="d3pro"></div><div class="field"><label for="d3veg">Grønnsaker (antall)</label><input type="number" id="d3veg"></div><div class="field"><label for="d3carb">Karbohydrater (antall)</label><input type="number" id="d3carb"></div><div class="field"><label for="d3fat">Fett (antall)</label><input type="number" id="d3fat"></div></div>
+    <div class="field"><label for="d3-note">Notater</label><textarea id="d3-note" rows="1"></textarea></div>
+  </div>
+  <h2>Oppsummering</h2>
+  <div class="card"><div class="bars" id="sum"></div></div>
+  <div class="card" style="margin-top:14px" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hva la du merke til om porsjonene dine?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Er det noe du vil justere?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const P = [["pro", "Protein"], ["veg", "Grønnsaker"], ["carb", "Karbohydrater"], ["fat", "Fett"]];
+function sum() {
+  const avg = {}; const out = [];
+  P.forEach(([k, n]) => {
+    const v = [1, 2, 3].map(i => document.getElementById("d" + i + k).value).filter(x => x !== "").map(Number);
+    avg[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  });
+  const max = Math.max(1, ...Object.values(avg).filter(x => x != null));
+  document.getElementById("sum").innerHTML = P.map(([k, n]) => `<div class="bar-row"><span>${n}</span><div class="bar-track"><div class="bar-fill" style="width:${avg[k] ? avg[k] / max * 100 : 0}%"></div></div><span>${avg[k] != null ? avg[k].toFixed(1) + "/dag" : "–"}</span></div>`).join("");
+  return P.filter(([k]) => avg[k] != null).map(([k, n]) => n + ": " + avg[k].toFixed(1) + " porsjoner per dag").join("\n");
+}
+Tool.init({ key: "porsjonskontroll", title: "Porsjonskontroll: håndmodellen", onChange: sum, summary: sum });
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppmerksom spising – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Oppmerksom spising</h1>
+  <div class="tool-intro"><p class="lead">Lær å kjenne igjen kroppens signaler på sult og metthet. Logg måltidene dine i tre dager, og legg merke til hvordan du har det før og etter.</p></div>
+
+  <div class="card">
+    <h3>Sult- og metthetsskalaen</h3>
+    <div class="bars" style="margin-top:10px">
+      <div class="bar-row"><span>1–2</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#c4506f"></div></div><span></span></div>
+      <p class="note" style="margin:-4px 0 4px">Veldig sulten, svimmel eller irritabel</p>
+      <div class="bar-row"><span>3–4</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:#e9b417"></div></div><span></span></div>
+      <p class="note" style="margin:-4px 0 4px">Sulten. Et godt tidspunkt å spise på</p>
+      <div class="bar-row"><span>5–6</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:#5fa83a"></div></div><span></span></div>
+      <p class="note" style="margin:-4px 0 4px">Nøytral til behagelig mett</p>
+      <div class="bar-row"><span>7–8</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:#e9b417"></div></div><span></span></div>
+      <p class="note" style="margin:-4px 0 4px">Godt mett til litt for mett</p>
+      <div class="bar-row"><span>9–10</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#c4506f"></div></div><span></span></div>
+      <p class="note" style="margin:-4px 0 4px">Overmett og ubehagelig</p>
+    </div>
+  </div>
+
+  <h2>Logg et måltid</h2>
+  <div class="card" data-nosave>
+    <div class="two">
+      <div class="field"><label for="e-what">Hva spiste du?</label><input type="text" id="e-what"></div>
+      <div class="field range-field"><label for="e-before">Sult før du spiste</label><input type="range" id="e-before" min="1" max="10" value="4"><output for="e-before"></output><div class="scale-ends"><span>veldig sulten</span><span>overmett</span></div></div>
+      <div class="field range-field"><label for="e-after">Metthet etter</label><input type="range" id="e-after" min="1" max="10" value="6"><output for="e-after"></output><div class="scale-ends"><span>veldig sulten</span><span>overmett</span></div></div>
+      <div class="field range-field"><label for="e-pace">Spisetempo</label><input type="range" id="e-pace" min="1" max="5" value="3"><output for="e-pace"></output><div class="scale-ends"><span>veldig rolig</span><span>veldig raskt</span></div></div>
+    </div>
+    <label class="check" for="e-screen"><input type="checkbox" id="e-screen" data-label="Spiste foran skjerm eller med annen distraksjon"> Spiste foran skjerm eller med annen distraksjon</label>
+    <div class="field"><label for="e-feel">Hvordan hadde du det før du spiste? <span class="hint">Sulten, stresset, sliten, lei deg, glad …</span></label><textarea id="e-feel" rows="1"></textarea></div>
+    <div class="field"><label for="e-notice">Hva la du merke til? <span class="hint">Smak, når du ble mett, lyst på mer …</span></label><textarea id="e-notice" rows="1"></textarea></div>
+    <button class="btn" id="add" type="button">Legg til i loggen</button>
+  </div>
+
+  <h2>Min logg</h2>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div id="log" style="margin-top:12px"></div>
+  </div>
+
+  <h2>Refleksjon</h2>
+  <div class="card" data-section="Refleksjon">
+    <div class="field"><label for="r1">Starter du ofte å spise når du er veldig sulten? Hva skjer da?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hva hjelper deg å kjenne når du er passe mett?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const log = Tool.list({
+  key: "oppmerksom-spising", title: "Måltider",
+  listEl: document.getElementById("log"),
+  fields: ["e-what", "e-before", "e-after", "e-pace", "e-screen", "e-feel", "e-notice"],
+  render: (it, e) => `<p><b>${e(it["e-what"] || "Måltid")}</b> · sult ${e(it["e-before"])} → metthet ${e(it["e-after"])}${it["e-screen"] ? " · 📱" : ""}</p>`
+    + (it["e-feel"] ? `<p>Før: ${e(it["e-feel"])}</p>` : "") + (it["e-notice"] ? `<p>La merke til: ${e(it["e-notice"])}</p>` : ""),
+  onChange: items => {
+    const n = items.length, avg = k => n ? (items.reduce((s, x) => s + (+x[k] || 0), 0) / n).toFixed(1) : "–";
+    document.getElementById("stats").innerHTML = `<div class="stat"><b>${n}</b><span>måltider logget</span></div><div class="stat"><b>${avg("e-before")}</b><span>snitt sult før</span></div><div class="stat"><b>${avg("e-after")}</b><span>snitt metthet etter</span></div><div class="stat"><b>${n ? items.filter(x => x["e-screen"]).length : "–"}</b><span>med skjerm</span></div>`;
+  }
+});
+document.getElementById("add").onclick = () => log.add();
+Tool.init({ key: "oppmerksom-spising", title: "Oppmerksom spising" });
+
+}
+</script>
+</body>
+</html>

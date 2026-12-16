@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgen- og kveldsstrekk – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Morgen- og kveldsstrekk</h1>
+  <div class="tool-intro"><p class="lead">Et kort, guidet program for å våkne kroppen om morgenen og roe den ned om kvelden. Tidtakeren går automatisk videre til neste øvelse.</p></div>
+
+  <div id="seq"></div>
+  <p class="note" style="margin-top:16px">Strekk aldri så langt at det gjør vondt. En behagelig strekk er nok. Har du skader eller smerter, tilpasser du øvelsene eller hopper over dem.</p>
+
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script src="assets/player.js"></script>
+<script>
+{
+Player.sequence(document.getElementById('seq'), { programs: {"Morgen (ca. 6 min)": [{"t": "Kom til stede", "d": "Sitt eller stå rolig. Ta noen dype pust og kjenn etter hvordan kroppen har det i dag.", "s": 30}, {"t": "Katt og ku", "d": "Stå på alle fire. Pust inn og svai ryggen med blikket fremover. Pust ut og krum ryggen opp mot taket. Følg pusten.", "s": 60}, {"t": "Barnets stilling", "d": "Sett rumpa mot hælene, strekk armene fremover og hvil pannen mot underlaget. Pust ned i ryggen.", "s": 45}, {"t": "Nedovervendt hund", "d": "Fra alle fire løfter du hoftene opp og bakover. Bøy gjerne i knærne. Trå annenhver fot ned for å strekke leggene.", "s": 45}, {"t": "Hoftestrekk, venstre", "d": "Utfall med venstre fot frem og høyre kne i gulvet. Skyv hoften forsiktig fremover til du kjenner strekk foran i høyre hofte.", "s": 40}, {"t": "Hoftestrekk, høyre", "d": "Bytt side: høyre fot frem og venstre kne i gulvet.", "s": 40}, {"t": "Sidestrekk", "d": "Stå med føttene i hoftebredde. Strekk armene opp og len deg rolig til venstre, deretter til høyre. Bytt underveis.", "s": 40}, {"t": "Stående foroverbøy", "d": "Bøy i knærne og heng løst fremover. La hodet og armene henge tungt. Vugg rolig fra side til side.", "s": 40}, {"t": "Rull opp", "d": "Rull sakte opp, virvel for virvel. Hodet kommer sist. Strekk armene opp og ta et dypt pust.", "s": 20}], "Kveld (ca. 7 min)": [{"t": "Kom til ro", "d": "Sitt godt. Senk skuldrene og pust rolig ut. Legg dagen litt fra deg.", "s": 30}, {"t": "Nakkestrekk", "d": "La høyre øre synke mot høyre skulder, så venstre øre mot venstre skulder. Rolig og uten å presse.", "s": 60}, {"t": "Skulderrulling", "d": "Rull skuldrene sakte bakover i store sirkler. Kjenn at spenningen slipper.", "s": 30}, {"t": "Sittende foroverbøy", "d": "Sitt med beina strake eller litt bøyde. Len deg fremover fra hoftene og la ryggen være avslappet.", "s": 60}, {"t": "Sommerfuglen", "d": "Sett fotsålene mot hverandre og la knærne falle ut til sidene. Sitt rett, eller len deg forsiktig fremover.", "s": 45}, {"t": "Liggende vridning, venstre", "d": "Ligg på ryggen. Trekk høyre kne opp og la det falle over mot venstre side. Høyre arm ut til siden, blikket mot høyre.", "s": 45}, {"t": "Liggende vridning, høyre", "d": "Bytt side: venstre kne over mot høyre.", "s": 45}, {"t": "Knær mot brystet", "d": "Hold rundt knærne og vugg rolig fra side til side. Massér korsryggen mot underlaget.", "s": 45}, {"t": "Avspenning", "d": "Ligg med armene langs siden og håndflatene opp. Kjenn at kroppen blir tung. Bare pust.", "s": 90}]} });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fysiske tester – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Fysiske tester</h1>
+  <div class="tool-intro"><p class="lead">To enkle tester med innebygd tidtaker og teller. De måler styrke i beina og utholdenhet, så du kan se fremgangen din svart på hvitt.</p></div>
+
+  <div class="info"><p>Testene brukes for å følge din egen utvikling over tid, ikke for å sammenligne deg med andre. Gjenta testene hver 4.–8. uke under like forhold. Stopp hvis du får smerter, blir svimmel eller får uvanlig tung pust.</p></div>
+
+  <h2>30 sekunders reis-deg-test</h2>
+  <div class="card player">
+    <p>Sett deg på en stol uten armlener, med armene i kryss over brystet. Reis deg helt opp og sett deg helt ned så mange ganger du klarer på 30 sekunder. Trykk på knappen hver gang du står helt oppreist, eller la noen telle for deg.</p>
+    <div class="pl-time" id="sts-time">0:30</div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn" id="sts-start">Start</button>
+      <button type="button" class="btn secondary" id="sts-tap" style="font-size:1.3rem;padding:14px 30px">+1 &nbsp;<b id="sts-n">0</b></button>
+    </div>
+    <div class="two" data-nosave style="text-align:left;max-width:520px;margin:10px auto 0">
+      <div class="field"><label for="sts-res">Antall reisninger</label><input type="number" id="sts-res"></div>
+      <div class="field"><label for="sts-note">Notat <span class="hint">f.eks. «brukte hendene på slutten»</span></label><input type="text" id="sts-note"></div>
+    </div>
+    <button type="button" class="btn subtle" id="sts-save">Lagre resultatet</button>
+  </div>
+
+  <h2>6 minutters gangtest</h2>
+  <div class="card player">
+    <p>Mål opp en rett strekning, for eksempel 20 eller 30 meter, i en gang eller ute på flatt underlag. Gå frem og tilbake så langt du klarer på 6 minutter, i ditt eget tempo. Det er lov å senke farten eller stoppe og hvile.</p>
+    <div class="pl-time" id="gt-time">6:00</div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn" id="gt-start">Start</button>
+      <button type="button" class="btn secondary" id="gt-lap" style="font-size:1.2rem;padding:12px 26px">Strekning ferdig &nbsp;<b id="gt-n">0</b></button>
+    </div>
+    <div class="two" data-nosave style="text-align:left;max-width:520px;margin:10px auto 0">
+      <div class="field"><label for="gt-len">Lengde på strekningen (meter)</label><input type="number" id="gt-len"></div>
+      <div class="field"><label for="gt-res">Total distanse (meter) <span class="hint">regnes ut, eller skriv selv</span></label><input type="number" id="gt-res"></div>
+      <div class="field range-field"><label for="gt-borg">Anstrengelse etter testen (Borg 0–10)</label><input type="range" id="gt-borg" min="0" max="10" value="4"><output for="gt-borg"></output></div>
+    </div>
+    <button type="button" class="btn subtle" id="gt-save">Lagre resultatet</button>
+  </div>
+
+  <h2>Mine resultater</h2>
+  <div class="card"><div id="log"></div></div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+
+<script>
+{
+
+function bell(f, d) { try { const a = window._ac = window._ac || new (window.AudioContext || window.webkitAudioContext)(); const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.25, a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + d); } catch (e) {} }
+function countdown(sec, el, done) {
+  const end = Date.now() + sec * 1000; bell(660, .5);
+  const t = setInterval(() => { const l = Math.max(0, Math.ceil((end - Date.now()) / 1000)); el.textContent = Math.floor(l / 60) + ":" + String(l % 60).padStart(2, "0"); if (!l) { clearInterval(t); bell(520, 1.8); done(); } }, 200);
+  return t;
+}
+const log = Tool.list({
+  key: "fysiske-tester", title: "Testresultater", listEl: document.getElementById("log"),
+  fields: [],
+  render: (it, e) => `<p><b>${e(it.test)}:</b> ${e(it.res)}${it.note ? " · " + e(it.note) : ""}</p>`,
+  extraText: it => it.test + ": " + it.res + (it.note ? " (" + it.note + ")" : "") + "\n"
+});
+// reis deg
+let sts = 0, stsOn = false;
+const stsN = document.getElementById("sts-n");
+document.getElementById("sts-start").onclick = () => { if (stsOn) return; sts = 0; stsN.textContent = 0; stsOn = true;
+  countdown(30, document.getElementById("sts-time"), () => { stsOn = false; document.getElementById("sts-res").value = sts; }); };
+document.getElementById("sts-tap").onclick = () => { if (!stsOn) return; sts++; stsN.textContent = sts; };
+document.getElementById("sts-save").onclick = () => { const v = document.getElementById("sts-res").value; if (!v) return;
+  log.add({ test: "Reis-deg-test 30 sek", res: v + " reisninger", note: document.getElementById("sts-note").value });
+  document.getElementById("sts-res").value = ""; document.getElementById("sts-note").value = ""; };
+// gangtest
+let laps = 0, gtOn = false;
+const len = () => +document.getElementById("gt-len").value || 0;
+const upd = () => { document.getElementById("gt-n").textContent = laps; if (len()) document.getElementById("gt-res").value = laps * len(); };
+document.getElementById("gt-len").addEventListener("input", upd);
+document.getElementById("gt-start").onclick = () => { if (gtOn) return; laps = 0; upd(); gtOn = true;
+  countdown(360, document.getElementById("gt-time"), () => { gtOn = false; }); };
+document.getElementById("gt-lap").onclick = () => { if (!gtOn) return; laps++; upd(); };
+document.getElementById("gt-save").onclick = () => { const v = document.getElementById("gt-res").value; if (!v) return;
+  log.add({ test: "6 min gangtest", res: v + " meter", note: "Borg " + document.getElementById("gt-borg").value + "/10" }); };
+Tool.init({ key: "fysiske-tester", title: "Fysiske tester" });
+
+}
+</script>
+</body>
+</html>

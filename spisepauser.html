@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spisepauser og småspising – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Spisepauser og småspising</h1>
+  <div class="tool-intro"><p class="lead">Registrer når du spiser i tre dager. Verktøyet regner ut spisevinduet ditt og hvor ofte du småspiser.</p></div>
+
+  <div class="info"><p>Faste måltider med pauser imellom gir mange en jevnere energi og mindre småspising. Her ser du hvordan spisemønsteret ditt er i dag: hvor lenge spisevinduet ditt er, og hvor ofte du spiser mellom måltidene.</p></div>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1 <span class="calc" id="d1-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d1-first">Første gang jeg spiste noe</label><input type="time" id="d1-first"></div>
+      <div class="field"><label for="d1-last">Siste gang jeg spiste noe</label><input type="time" id="d1-last"></div>
+      <div class="field"><label for="d1-meals">Antall hovedmåltider</label><input type="number" id="d1-meals"></div>
+      <div class="field"><label for="d1-snacks">Antall ganger jeg småspiste</label><input type="number" id="d1-snacks"></div>
+    </div>
+    <div class="field"><label for="d1-why">Hva fikk deg til å småspise? <span class="hint">Sult, kjedsomhet, stress, vane, tilbud på jobben …</span></label><textarea id="d1-why" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2 <span class="calc" id="d2-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d2-first">Første gang jeg spiste noe</label><input type="time" id="d2-first"></div>
+      <div class="field"><label for="d2-last">Siste gang jeg spiste noe</label><input type="time" id="d2-last"></div>
+      <div class="field"><label for="d2-meals">Antall hovedmåltider</label><input type="number" id="d2-meals"></div>
+      <div class="field"><label for="d2-snacks">Antall ganger jeg småspiste</label><input type="number" id="d2-snacks"></div>
+    </div>
+    <div class="field"><label for="d2-why">Hva fikk deg til å småspise? <span class="hint">Sult, kjedsomhet, stress, vane, tilbud på jobben …</span></label><textarea id="d2-why" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3 <span class="calc" id="d3-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d3-first">Første gang jeg spiste noe</label><input type="time" id="d3-first"></div>
+      <div class="field"><label for="d3-last">Siste gang jeg spiste noe</label><input type="time" id="d3-last"></div>
+      <div class="field"><label for="d3-meals">Antall hovedmåltider</label><input type="number" id="d3-meals"></div>
+      <div class="field"><label for="d3-snacks">Antall ganger jeg småspiste</label><input type="number" id="d3-snacks"></div>
+    </div>
+    <div class="field"><label for="d3-why">Hva fikk deg til å småspise? <span class="hint">Sult, kjedsomhet, stress, vane, tilbud på jobben …</span></label><textarea id="d3-why" rows="1"></textarea></div>
+  </div>
+  <h2>Oppsummering</h2>
+  <div class="card"><div class="stats" id="stats"></div></div>
+  <div class="card" style="margin-top:14px" data-section="Refleksjon">
+    <div class="field"><label for="r1">Når på dagen småspiser du mest?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hva kunne du gjort i stedet, eller hva ville gjort det lettere å vente til neste måltid?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const mins = t => { if (!t) return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+function sum() {
+  const win = [], sn = [];
+  for (let i = 1; i <= 3; i++) {
+    const a = mins(document.getElementById("d" + i + "-first").value), b = mins(document.getElementById("d" + i + "-last").value);
+    const s = document.getElementById("d" + i + "-snacks").value;
+    const el = document.getElementById("d" + i + "-calc");
+    if (a != null && b != null && b > a) { const w = b - a; win.push(w); el.textContent = "Spisevindu " + Math.floor(w / 60) + " t " + (w % 60) + " min"; } else el.textContent = "";
+    if (s !== "") sn.push(+s);
+  }
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const w = win.length ? avg(win) : null;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${w != null ? Math.floor(w / 60) + " t " + Math.round(w % 60) + " min" : "–"}</b><span>snitt spisevindu</span></div>` +
+    `<div class="stat"><b>${w != null ? Math.floor((1440 - w) / 60) + " t" : "–"}</b><span>snitt nattpause fra mat</span></div>` +
+    `<div class="stat"><b>${sn.length ? avg(sn).toFixed(1) : "–"}</b><span>småspisinger per dag</span></div>`;
+  return (w != null ? "Snitt spisevindu: " + Math.round(w / 60 * 10) / 10 + " timer\n" : "") + (sn.length ? "Småspisinger per dag: " + avg(sn).toFixed(1) : "");
+}
+Tool.init({ key: "spisepauser", title: "Spisepauser og småspising", onChange: sum, summary: sum });
+
+}
+</script>
+</body>
+</html>
