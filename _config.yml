@@ -1,0 +1,5 @@
+# Nettsiden består av vanlige HTML-filer.
+# Disse filene skal ikke publiseres på nettsiden:
+exclude:
+  - README.md
+  - LICENSE

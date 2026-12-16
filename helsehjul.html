@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helsehjulet</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Helse<span>veileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="helsehjul.html" class="active">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="refleksjon.html">Refleksjon</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Helsehjulet</h1>
+  <p class="lead">Helsehjulet gir deg et øyeblikksbilde av helsen din på åtte områder. Det hjelper deg å se helheten og velge hvor du vil starte.</p>
+  <p class="note no-print">Gi hvert område en skår fra 1 til 10, ut fra hvordan det kjennes <em>akkurat nå</em>. Det finnes ingen fasit. Dra prikkene i hjulet eller bruk glidebryterne. Bytt deretter til «Ønsket nivå» og marker hvor du vil være.</p>
+
+  <div class="mode-switch">
+    <button data-mode="now" class="on">Slik er det nå</button>
+    <button data-mode="desired" class="desired">Ønsket nivå</button>
+  </div>
+
+  <div class="wheel-layout">
+    <div class="wheel-box">
+      <div id="wheel"></div>
+      <div class="legend"><span><i></i>Nå</span><span><i class="dash"></i>Ønsket</span></div>
+    </div>
+    <div class="card" id="sliders"></div>
+  </div>
+
+  <h2>Refleksjon</h2>
+  <div class="card">
+    <div id="notes"></div>
+    <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din, så du kan lukke siden og fortsette senere. Hvis e-postknappen ikke åpner noe på mobilen, kan du bruke «Last ned som tekstfil».</p>
+
+  <p class="closing">Hjulet viser hvordan det er akkurat nå. Det er ingen dom.</p>
+  <p style="text-align:center"><a href="refleksjon.html">Gå videre til refleksjons- og utviklingsoppgavene →</a></p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>
+  // Fyll inn din e-postadresse her hvis du vil at «Send på e-post» skal gå rett til deg:
+  window.SITE_EMAIL = "";
+</script>
+<script src="assets/wheel.js"></script>
+<script>
+  Wheel.init({
+    key: "helsehjul",
+    title: "Helsehjulet",
+    areas: [
+      { name: "Søvn", hint: "Hvor uthvilt du våkner, og om søvnen er god", color: "#5b7fb8" },
+      { name: "Kosthold", hint: "Regelmessige måltider og mat som gir deg energi", color: "#5e9e6e" },
+      { name: "Fysisk aktivitet", hint: "Bevegelse og trening i hverdagen", color: "#d98b5f" },
+      { name: "Stress og hvile", hint: "Balansen mellom krav, pauser og restitusjon", color: "#9b6fb0" },
+      { name: "Energi", hint: "Hvor mye overskudd du har gjennom dagen", color: "#e0b23f" },
+      { name: "Humør og psykisk helse", hint: "Hvordan du har det med deg selv", color: "#c96a7a" },
+      { name: "Sosialt liv", hint: "Kontakt og fellesskap med andre", color: "#3f9aa6" },
+      { name: "Vaner", hint: "Skjerm, koffein, alkohol og andre hverdagsvaner", color: "#8a8f5a" }
+    ],
+    questions: [
+      "Hva legger du merke til når du ser hele hjulet?",
+      "Hvilket område gir deg mest energi i dag, og hva gjør du som fungerer der?",
+      "Hvilket område vil du prioritere først, og hvorfor akkurat det?",
+      "Hva er ett lite, konkret steg du kan ta denne uken?"
+    ]
+  });
+</script>
+</body>
+</html>
