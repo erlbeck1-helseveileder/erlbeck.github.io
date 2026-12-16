@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Søvnlogg – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Søvnlogg</h1>
+  <div class="tool-intro"><p class="lead">Registrer søvnen din i en uke. Loggen regner ut hvor lenge du sov og hvor effektiv søvnen var, og hjelper deg å se hva som påvirker nettene dine.</p></div>
+
+  <div class="info"><p>Fyll ut om morgenen, så lenge du husker natten. Tidene trenger ikke være nøyaktige. Et omtrentlig tall er godt nok. Etter en uke ser du mønstre i søvnen og hva som påvirker den.</p></div>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1 <span class="calc" id="d1-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d1-date">Natt til (dato)</label><input type="date" id="d1-date"></div>
+      <div class="field"><label for="d1-bed">La meg kl.</label><input type="time" id="d1-bed"></div>
+      <div class="field"><label for="d1-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d1-lat"></div>
+      <div class="field"><label for="d1-wake">Minutter våken i løpet av natten</label><input type="number" id="d1-wake"></div>
+      <div class="field"><label for="d1-up">Sto opp kl.</label><input type="time" id="d1-up"></div>
+      <div class="field range-field"><label for="d1-q">Søvnkvalitet</label><input type="range" id="d1-q" min="1" max="5" value="3"><output for="d1-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d1-caf"><input type="checkbox" id="d1-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d1-scr"><input type="checkbox" id="d1-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d1-alc"><input type="checkbox" id="d1-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d1-act"><input type="checkbox" id="d1-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d1-out"><input type="checkbox" id="d1-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d1-nap"><input type="checkbox" id="d1-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d1-str">Stressnivå på kvelden</label><input type="range" id="d1-str" min="0" max="10" value="0"><output for="d1-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d1-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d1-note" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2 <span class="calc" id="d2-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d2-date">Natt til (dato)</label><input type="date" id="d2-date"></div>
+      <div class="field"><label for="d2-bed">La meg kl.</label><input type="time" id="d2-bed"></div>
+      <div class="field"><label for="d2-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d2-lat"></div>
+      <div class="field"><label for="d2-wake">Minutter våken i løpet av natten</label><input type="number" id="d2-wake"></div>
+      <div class="field"><label for="d2-up">Sto opp kl.</label><input type="time" id="d2-up"></div>
+      <div class="field range-field"><label for="d2-q">Søvnkvalitet</label><input type="range" id="d2-q" min="1" max="5" value="3"><output for="d2-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d2-caf"><input type="checkbox" id="d2-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d2-scr"><input type="checkbox" id="d2-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d2-alc"><input type="checkbox" id="d2-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d2-act"><input type="checkbox" id="d2-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d2-out"><input type="checkbox" id="d2-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d2-nap"><input type="checkbox" id="d2-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d2-str">Stressnivå på kvelden</label><input type="range" id="d2-str" min="0" max="10" value="0"><output for="d2-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d2-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d2-note" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3 <span class="calc" id="d3-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d3-date">Natt til (dato)</label><input type="date" id="d3-date"></div>
+      <div class="field"><label for="d3-bed">La meg kl.</label><input type="time" id="d3-bed"></div>
+      <div class="field"><label for="d3-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d3-lat"></div>
+      <div class="field"><label for="d3-wake">Minutter våken i løpet av natten</label><input type="number" id="d3-wake"></div>
+      <div class="field"><label for="d3-up">Sto opp kl.</label><input type="time" id="d3-up"></div>
+      <div class="field range-field"><label for="d3-q">Søvnkvalitet</label><input type="range" id="d3-q" min="1" max="5" value="3"><output for="d3-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d3-caf"><input type="checkbox" id="d3-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d3-scr"><input type="checkbox" id="d3-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d3-alc"><input type="checkbox" id="d3-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d3-act"><input type="checkbox" id="d3-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d3-out"><input type="checkbox" id="d3-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d3-nap"><input type="checkbox" id="d3-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d3-str">Stressnivå på kvelden</label><input type="range" id="d3-str" min="0" max="10" value="0"><output for="d3-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d3-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d3-note" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 4">
+    <h3>Dag 4 <span class="calc" id="d4-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d4-date">Natt til (dato)</label><input type="date" id="d4-date"></div>
+      <div class="field"><label for="d4-bed">La meg kl.</label><input type="time" id="d4-bed"></div>
+      <div class="field"><label for="d4-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d4-lat"></div>
+      <div class="field"><label for="d4-wake">Minutter våken i løpet av natten</label><input type="number" id="d4-wake"></div>
+      <div class="field"><label for="d4-up">Sto opp kl.</label><input type="time" id="d4-up"></div>
+      <div class="field range-field"><label for="d4-q">Søvnkvalitet</label><input type="range" id="d4-q" min="1" max="5" value="3"><output for="d4-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d4-caf"><input type="checkbox" id="d4-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d4-scr"><input type="checkbox" id="d4-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d4-alc"><input type="checkbox" id="d4-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d4-act"><input type="checkbox" id="d4-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d4-out"><input type="checkbox" id="d4-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d4-nap"><input type="checkbox" id="d4-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d4-str">Stressnivå på kvelden</label><input type="range" id="d4-str" min="0" max="10" value="0"><output for="d4-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d4-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d4-note" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 5">
+    <h3>Dag 5 <span class="calc" id="d5-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d5-date">Natt til (dato)</label><input type="date" id="d5-date"></div>
+      <div class="field"><label for="d5-bed">La meg kl.</label><input type="time" id="d5-bed"></div>
+      <div class="field"><label for="d5-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d5-lat"></div>
+      <div class="field"><label for="d5-wake">Minutter våken i løpet av natten</label><input type="number" id="d5-wake"></div>
+      <div class="field"><label for="d5-up">Sto opp kl.</label><input type="time" id="d5-up"></div>
+      <div class="field range-field"><label for="d5-q">Søvnkvalitet</label><input type="range" id="d5-q" min="1" max="5" value="3"><output for="d5-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d5-caf"><input type="checkbox" id="d5-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d5-scr"><input type="checkbox" id="d5-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d5-alc"><input type="checkbox" id="d5-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d5-act"><input type="checkbox" id="d5-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d5-out"><input type="checkbox" id="d5-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d5-nap"><input type="checkbox" id="d5-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d5-str">Stressnivå på kvelden</label><input type="range" id="d5-str" min="0" max="10" value="0"><output for="d5-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d5-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d5-note" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 6">
+    <h3>Dag 6 <span class="calc" id="d6-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d6-date">Natt til (dato)</label><input type="date" id="d6-date"></div>
+      <div class="field"><label for="d6-bed">La meg kl.</label><input type="time" id="d6-bed"></div>
+      <div class="field"><label for="d6-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d6-lat"></div>
+      <div class="field"><label for="d6-wake">Minutter våken i løpet av natten</label><input type="number" id="d6-wake"></div>
+      <div class="field"><label for="d6-up">Sto opp kl.</label><input type="time" id="d6-up"></div>
+      <div class="field range-field"><label for="d6-q">Søvnkvalitet</label><input type="range" id="d6-q" min="1" max="5" value="3"><output for="d6-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d6-caf"><input type="checkbox" id="d6-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d6-scr"><input type="checkbox" id="d6-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d6-alc"><input type="checkbox" id="d6-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d6-act"><input type="checkbox" id="d6-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d6-out"><input type="checkbox" id="d6-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d6-nap"><input type="checkbox" id="d6-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d6-str">Stressnivå på kvelden</label><input type="range" id="d6-str" min="0" max="10" value="0"><output for="d6-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d6-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d6-note" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 7">
+    <h3>Dag 7 <span class="calc" id="d7-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d7-date">Natt til (dato)</label><input type="date" id="d7-date"></div>
+      <div class="field"><label for="d7-bed">La meg kl.</label><input type="time" id="d7-bed"></div>
+      <div class="field"><label for="d7-lat">Ca. minutter før jeg sovnet</label><input type="number" id="d7-lat"></div>
+      <div class="field"><label for="d7-wake">Minutter våken i løpet av natten</label><input type="number" id="d7-wake"></div>
+      <div class="field"><label for="d7-up">Sto opp kl.</label><input type="time" id="d7-up"></div>
+      <div class="field range-field"><label for="d7-q">Søvnkvalitet</label><input type="range" id="d7-q" min="1" max="5" value="3"><output for="d7-q"></output><div class="scale-ends"><span>dårlig</span><span>veldig god</span></div></div>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="check" for="d7-caf"><input type="checkbox" id="d7-caf" data-label="Koffein etter kl. 14"> Koffein etter kl. 14</label>
+        <label class="check" for="d7-scr"><input type="checkbox" id="d7-scr" data-label="Skjerm siste timen før leggetid"> Skjerm siste timen før leggetid</label>
+        <label class="check" for="d7-alc"><input type="checkbox" id="d7-alc" data-label="Alkohol"> Alkohol</label>
+      </div>
+      <div>
+        <label class="check" for="d7-act"><input type="checkbox" id="d7-act" data-label="Fysisk aktivitet i løpet av dagen"> Fysisk aktivitet i løpet av dagen</label>
+        <label class="check" for="d7-out"><input type="checkbox" id="d7-out" data-label="Dagslys ute minst 20 min"> Dagslys ute minst 20 min</label>
+        <label class="check" for="d7-nap"><input type="checkbox" id="d7-nap" data-label="Sov på dagtid"> Sov på dagtid</label>
+      </div>
+    </div>
+    <div class="field range-field"><label for="d7-str">Stressnivå på kvelden</label><input type="range" id="d7-str" min="0" max="10" value="0"><output for="d7-str"></output><div class="scale-ends"><span>rolig</span><span>veldig stresset</span></div></div>
+    <div class="field"><label for="d7-note">Notater <span class="hint">Drømmer, bekymringer, hva som påvirket natten</span></label><textarea id="d7-note" rows="2"></textarea></div>
+  </div>
+
+  <h2>Uka mi</h2>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <h3 style="margin-top:18px">Søvn per natt</h3>
+    <div class="bars" id="week"></div>
+    <p class="note">Søvneffektivitet er hvor stor del av tiden i sengen du faktisk sov.</p>
+  </div>
+
+  <h2>Refleksjon</h2>
+  <div class="card" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hva kjennetegner nettene du sov best?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Ser du sammenheng med koffein, skjerm, aktivitet eller stress?</label><textarea id="r2" rows="2"></textarea></div>
+    <div class="field"><label for="r3">Én ting jeg vil prøve for bedre søvn:</label><textarea id="r3" rows="2"></textarea></div>
+  </div>
+  <p class="note">Har du over lengre tid store søvnvansker, snorker kraftig eller er svært trett på dagtid, bør du snakke med fastlegen.</p>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const v = id => document.getElementById(id).value;
+const mins = t => { if (!t) return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = m => Math.floor(m / 60) + " t " + String(Math.round(m % 60)).padStart(2, "0") + " min";
+function calc() {
+  const sleeps = [], effs = [], qs = [], rows = [];
+  for (let i = 1; i <= 7; i++) {
+    const b = mins(v("d" + i + "-bed")), u = mins(v("d" + i + "-up"));
+    const el = document.getElementById("d" + i + "-calc");
+    if (b == null || u == null) { el.textContent = ""; rows.push(`<div class="bar-row"><span>Dag ${i}</span><div class="bar-track"></div><span>–</span></div>`); continue; }
+    let inBed = u - b; if (inBed <= 0) inBed += 1440;
+    const sleep = Math.max(0, inBed - (+v("d" + i + "-lat") || 0) - (+v("d" + i + "-wake") || 0));
+    const eff = Math.round(sleep / inBed * 100);
+    sleeps.push(sleep); effs.push(eff); qs.push(+v("d" + i + "-q"));
+    el.textContent = "Sov ca. " + fmt(sleep) + " · " + eff + " % effektivitet";
+    rows.push(`<div class="bar-row"><span>Dag ${i}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sleep / 600 * 100)}%;background:#8a4fa8"></div></div><span>${(sleep / 60).toFixed(1)} t</span></div>`);
+  }
+  document.getElementById("week").innerHTML = rows.join("");
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const n = sleeps.length;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${n}/7</b><span>netter registrert</span></div>` +
+    `<div class="stat"><b>${n ? fmt(avg(sleeps)) : "–"}</b><span>snitt søvn</span></div>` +
+    `<div class="stat"><b>${n ? Math.round(avg(effs)) + " %" : "–"}</b><span>snitt søvneffektivitet</span></div>` +
+    `<div class="stat"><b>${n ? avg(qs).toFixed(1) + " / 5" : "–"}</b><span>snitt kvalitet</span></div>`;
+  return n ? `Netter: ${n}/7\nSnitt søvn: ${fmt(avg(sleeps))}\nSnitt søvneffektivitet: ${Math.round(avg(effs))} %\nSnitt kvalitet: ${avg(qs).toFixed(1)}/5` : "";
+}
+Tool.init({ key: "sovnlogg", title: "Søvnlogg", onChange: calc, summary: calc });
+
+}
+</script>
+</body>
+</html>

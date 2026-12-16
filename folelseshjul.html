@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Følelseshjulet – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Følelseshjulet</h1>
+  <div class="tool-intro"><p class="lead">Det kan være vanskelig å sette ord på hva vi kjenner. Følelseshjulet hjelper deg å finne riktig ord. Når du logger følelsene dine over tid, ser du lettere hva som utløser dem og hva du trenger.</p><p class="note">Begynn med en grunnfølelse i midten av hjulet, eller gå rett til en mer presis følelse i ytterringen.</p></div>
+
+  <div class="feel-layout">
+    <div class="card"><div id="feelwheel"></div></div>
+    <div class="card" data-nosave>
+      <p class="note">Valgt følelse:</p>
+      <p class="chosen" id="chosen">Trykk på en følelse i hjulet</p>
+      <input type="hidden" id="f-core" data-label="Grunnfølelse">
+      <input type="hidden" id="f-feel" data-label="Følelse">
+      <div class="field range-field"><label for="f-int">Hvor sterk er følelsen?</label><input type="range" id="f-int" min="1" max="10" value="5"><output for="f-int"></output><div class="scale-ends"><span>svak</span><span>sterk</span></div></div>
+      <div class="field"><label for="f-sit">Hva skjedde? <span class="hint">Situasjon, hvor, sammen med hvem</span></label><textarea id="f-sit" rows="2"></textarea></div>
+      <div class="field"><label for="f-body">Hvor kjenner du det i kroppen?</label><textarea id="f-body" rows="2"></textarea></div>
+      <div class="field"><label for="f-thought">Hvilke tanker dukket opp?</label><textarea id="f-thought" rows="2"></textarea></div>
+      <div class="field"><label for="f-need">Hva trenger du nå? <span class="hint">Hvile, en prat, bevegelse, sette en grense …</span></label><textarea id="f-need" rows="2"></textarea></div>
+      <button class="btn" id="add" type="button">Legg til i loggen</button>
+    </div>
+  </div>
+
+  <h2>Mønstre</h2>
+  <div class="card">
+    <p class="note">Når du har logget noen ganger, ser du her hvilke følelser som går igjen.</p>
+    <div class="bars" id="pattern"></div>
+  </div>
+
+  <h2>Følelsesloggen min</h2>
+  <div class="card" id="log"></div>
+
+  <h2>Refleksjon</h2>
+  <div class="card" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hvilke følelser går oftest igjen? Ser du et mønster i situasjonene?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hva hjelper deg når følelsene blir sterke?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const EMO = [["Glad", "#e9b417", ["glede", "takknemlig", "stolt", "håpefull", "leken"]], ["Trygg", "#5fa83a", ["rolig", "avslappet", "fornøyd", "tillitsfull"]], ["Trist", "#1f78c8", ["lei meg", "ensom", "skuffet", "motløs", "savn"]], ["Redd", "#8a4fa8", ["engstelig", "usikker", "bekymret", "nervøs", "hjelpeløs"]], ["Sint", "#c4506f", ["irritert", "frustrert", "krenket", "sjalu", "rasende"]], ["Overveldet", "#ea6a10", ["stresset", "sliten", "rastløs", "forvirret", "presset"]]];
+const NS = "http://www.w3.org/2000/svg", C = 250, R0 = 55, R1 = 135, R2 = 240;
+const svg = document.createElementNS(NS, "svg");
+svg.setAttribute("viewBox", "0 0 500 500");
+svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Følelseshjul");
+document.getElementById("feelwheel").appendChild(svg);
+const pol = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+function arc(r0, r1, a0, a1) {
+  const [x0, y0] = pol(r1, a0), [x1, y1] = pol(r1, a1), [x2, y2] = pol(r0, a1), [x3, y3] = pol(r0, a0);
+  const big = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${x0},${y0} A${r1},${r1} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r0},${r0} 0 ${big} 0 ${x3},${y3} Z`;
+}
+function label(text, r, a, size, weight, color) {
+  const [x, y] = pol(r, a);
+  const t = document.createElementNS(NS, "text");
+  let deg = a * 180 / Math.PI;
+  if (deg > 90 && deg < 270) deg += 180;
+  t.setAttribute("transform", `translate(${x},${y}) rotate(${deg})`);
+  t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "middle");
+  t.setAttribute("font-size", size); t.setAttribute("font-weight", weight); t.setAttribute("fill", color);
+  t.setAttribute("pointer-events", "none");
+  t.textContent = text; svg.appendChild(t);
+}
+const coreEl = document.getElementById("f-core"), feelEl = document.getElementById("f-feel");
+let selected = null;
+function choose(p, core, feel) {
+  if (selected) selected.classList.remove("sel");
+  selected = p; p.classList.add("sel"); svg.appendChild(p);
+  coreEl.value = core; feelEl.value = feel;
+  document.getElementById("chosen").innerHTML = feel === core ? `<b>${core}</b>` : `<b>${core}</b> → ${feel}`;
+}
+const step = 2 * Math.PI / EMO.length;
+EMO.forEach(([core, color, subs], i) => {
+  const a0 = -Math.PI / 2 + i * step - step / 2, a1 = a0 + step;
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", arc(R0, R1, a0, a1)); p.setAttribute("fill", color); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", 2);
+  p.addEventListener("click", () => choose(p, core, core));
+  svg.appendChild(p);
+  label(core, (R0 + R1) / 2 + 4, (a0 + a1) / 2, core.length > 7 ? 12 : 14, 700, "#fff");
+  const s = step / subs.length;
+  subs.forEach((sub, j) => {
+    const b0 = a0 + j * s, b1 = b0 + s;
+    const q = document.createElementNS(NS, "path");
+    q.setAttribute("d", arc(R1, R2, b0, b1)); q.setAttribute("fill", color); q.setAttribute("fill-opacity", 0.35);
+    q.setAttribute("stroke", "#fff"); q.setAttribute("stroke-width", 2);
+    q.addEventListener("click", () => choose(q, core, sub));
+    svg.appendChild(q);
+  });
+  subs.forEach((sub, j) => label(sub, (R1 + R2) / 2 + 8, a0 + (j + .5) * s, 13, 600, "#23302c"));
+});
+const c = document.createElementNS(NS, "circle");
+c.setAttribute("cx", C); c.setAttribute("cy", C); c.setAttribute("r", R0 - 2); c.setAttribute("fill", "#fff");
+svg.appendChild(c);
+
+const colorOf = Object.fromEntries(EMO.map(e => [e[0], e[1]]));
+function pattern(items) {
+  const box = document.getElementById("pattern");
+  const cnt = {}, sum = {};
+  items.forEach(it => { cnt[it["f-core"]] = (cnt[it["f-core"]] || 0) + 1; sum[it["f-core"]] = (sum[it["f-core"]] || 0) + (+it["f-int"] || 0); });
+  const max = Math.max(1, ...Object.values(cnt));
+  box.innerHTML = EMO.map(([core]) => {
+    const n = cnt[core] || 0;
+    return `<div class="bar-row"><span>${core}</span><div class="bar-track"><div class="bar-fill" style="width:${n / max * 100}%;background:${colorOf[core]}"></div></div><span>${n}×${n ? " · " + (sum[core] / n).toFixed(1) : ""}</span></div>`;
+  }).join("") + `<p class="note">Tallet etter × er gjennomsnittlig styrke (1–10).</p>`;
+}
+const log = Tool.list({
+  key: "folelseshjul", title: "Følelseslogg",
+  listEl: document.getElementById("log"),
+  fields: ["f-core", "f-feel", "f-int", "f-sit", "f-body", "f-thought", "f-need"],
+  render: (it, e) => `<p><span class="pill" style="background:${colorOf[it["f-core"]] || "#888"}">${e(it["f-core"])}${it["f-feel"] !== it["f-core"] ? " → " + e(it["f-feel"]) : ""} · ${e(it["f-int"])}/10</span></p>`
+    + (it["f-sit"] ? `<p><b>Situasjon:</b> ${e(it["f-sit"])}</p>` : "")
+    + (it["f-body"] ? `<p><b>Kroppen:</b> ${e(it["f-body"])}</p>` : "")
+    + (it["f-thought"] ? `<p><b>Tanker:</b> ${e(it["f-thought"])}</p>` : "")
+    + (it["f-need"] ? `<p><b>Behov:</b> ${e(it["f-need"])}</p>` : ""),
+  onChange: pattern
+});
+document.getElementById("add").onclick = () => {
+  if (!coreEl.value) { document.getElementById("chosen").textContent = "Velg en følelse i hjulet først"; return; }
+  log.add();
+  if (selected) selected.classList.remove("sel");
+  selected = null; document.getElementById("chosen").textContent = "Lagt til ✓ Trykk på en ny følelse for å logge igjen";
+};
+Tool.init({ key: "folelseshjul", title: "Følelseshjulet" });
+
+}
+</script>
+</body>
+</html>

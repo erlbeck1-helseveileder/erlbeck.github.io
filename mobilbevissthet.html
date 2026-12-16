@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobilbevissthet – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Mobilbevissthet</h1>
+  <div class="tool-intro"><p class="lead">Mobilen er nyttig, men den kan også stjele tid, søvn og oppmerksomhet. Bli bevisst på dine egne vaner, og prøv sju små grep som gir deg mer kontroll.</p></div>
+
+  <h2>1. Hvordan er forholdet ditt til mobilen?</h2>
+  <div class="card" data-section="Bevissthetssjekk">
+    <div class="field"><label for="m1">1. Jeg tar opp mobilen uten å egentlig ha noe å gjøre på den.</label><select id="m1" data-label="1. Jeg tar opp mobilen uten å egentlig ha noe å gjøre på den."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m2">2. Mobilen er det første jeg ser på om morgenen.</label><select id="m2" data-label="2. Mobilen er det første jeg ser på om morgenen."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m3">3. Jeg bruker mobilen i sengen før jeg skal sove.</label><select id="m3" data-label="3. Jeg bruker mobilen i sengen før jeg skal sove."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m4">4. Jeg blir urolig eller irritert hvis jeg ikke har mobilen i nærheten.</label><select id="m4" data-label="4. Jeg blir urolig eller irritert hvis jeg ikke har mobilen i nærheten."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m5">5. Jeg mister tidsfølelsen når jeg scroller.</label><select id="m5" data-label="5. Jeg mister tidsfølelsen når jeg scroller."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m6">6. Jeg sjekker mobilen mens jeg er sammen med andre.</label><select id="m6" data-label="6. Jeg sjekker mobilen mens jeg er sammen med andre."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m7">7. Jeg bruker mobilen for å slippe å kjenne på kjedsomhet, uro eller vonde følelser.</label><select id="m7" data-label="7. Jeg bruker mobilen for å slippe å kjenne på kjedsomhet, uro eller vonde følelser."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m8">8. Mobilen tar tid fra ting jeg egentlig vil prioritere, som søvn, trening eller familie.</label><select id="m8" data-label="8. Mobilen tar tid fra ting jeg egentlig vil prioritere, som søvn, trening eller familie."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m9">9. Jeg føler meg dårligere etter å ha vært på sosiale medier.</label><select id="m9" data-label="9. Jeg føler meg dårligere etter å ha vært på sosiale medier."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="field"><label for="m10">10. Jeg har prøvd å bruke mobilen mindre uten å få det til.</label><select id="m10" data-label="10. Jeg har prøvd å bruke mobilen mindre uten å få det til."><option value="">Velg …</option><option value="0">Sjelden eller aldri</option><option value="1">Av og til</option><option value="2">Ofte</option><option value="3">Nesten alltid</option></select></div>
+    <div class="two"><div class="field"><label for="screentime">Skjermtid per dag i snitt (timer) <span class="hint">finnes i innstillingene på mobilen</span></label><input type="number" id="screentime"></div></div>
+    <div id="result" class="info" style="margin-top:14px"></div>
+  </div>
+
+  <h2>2. Sju dager mobil-reset</h2>
+  <div class="card" data-section="7 dager mobil-reset">
+    <p class="note">Ett lite grep hver dag. Kryss av når du har gjort det.</p>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c1"><input type="checkbox" id="c1" data-label="Dag 1: Bli bevisst"> Dag 1: Bli bevisst</label>
+      <p class="note" style="margin:2px 0 6px 28px">Sjekk skjermtiden din i innstillingene. Skriv ned tallet uten å dømme deg selv.</p>
+      <div class="field"><label for="c1-note">Hvordan gikk det?</label><textarea id="c1-note" rows="1"></textarea></div>
+    </div>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c2"><input type="checkbox" id="c2" data-label="Dag 2: Rydd forsiden"> Dag 2: Rydd forsiden</label>
+      <p class="note" style="margin:2px 0 6px 28px">Flytt appene som stjeler mest tid, bort fra hjemskjermen eller inn i en mappe.</p>
+      <div class="field"><label for="c2-note">Hvordan gikk det?</label><textarea id="c2-note" rows="1"></textarea></div>
+    </div>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c3"><input type="checkbox" id="c3" data-label="Dag 3: Skru av varsler"> Dag 3: Skru av varsler</label>
+      <p class="note" style="margin:2px 0 6px 28px">Slå av varsler fra alt som ikke er fra mennesker du trenger å nå.</p>
+      <div class="field"><label for="c3-note">Hvordan gikk det?</label><textarea id="c3-note" rows="1"></textarea></div>
+    </div>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c4"><input type="checkbox" id="c4" data-label="Dag 4: Mobilfri morgen"> Dag 4: Mobilfri morgen</label>
+      <p class="note" style="margin:2px 0 6px 28px">Ikke se på mobilen den første halvtimen etter at du har våknet.</p>
+      <div class="field"><label for="c4-note">Hvordan gikk det?</label><textarea id="c4-note" rows="1"></textarea></div>
+    </div>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c5"><input type="checkbox" id="c5" data-label="Dag 5: Mobilfri seng"> Dag 5: Mobilfri seng</label>
+      <p class="note" style="margin:2px 0 6px 28px">La mobilen lade utenfor soverommet, eller minst utenfor rekkevidde.</p>
+      <div class="field"><label for="c5-note">Hvordan gikk det?</label><textarea id="c5-note" rows="1"></textarea></div>
+    </div>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c6"><input type="checkbox" id="c6" data-label="Dag 6: Mobilfrie måltider"> Dag 6: Mobilfrie måltider</label>
+      <p class="note" style="margin:2px 0 6px 28px">Spis alle måltider uten mobil i dag. Legg merke til smak og hvem du er sammen med.</p>
+      <div class="field"><label for="c6-note">Hvordan gikk det?</label><textarea id="c6-note" rows="1"></textarea></div>
+    </div>
+    <div class="day" style="border-top:1px solid var(--line);padding-top:12px">
+      <label class="check" for="c7"><input type="checkbox" id="c7" data-label="Dag 7: Ny plan"> Dag 7: Ny plan</label>
+      <p class="note" style="margin:2px 0 6px 28px">Se tilbake på uka. Hvilke 1–2 grep vil du beholde videre?</p>
+      <div class="field"><label for="c7-note">Hvordan gikk det?</label><textarea id="c7-note" rows="1"></textarea></div>
+    </div>
+  </div>
+
+  <h2>3. Hva vil du ha mer tid til?</h2>
+  <div class="card" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hvis du fikk tilbake en halvtime om dagen, hva ville du brukt den på?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hva la du merke til i løpet av uka?</label><textarea id="r2" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+function score() {
+  let s = 0, n = 0;
+  for (let i = 1; i <= 10; i++) { const x = document.getElementById("m" + i).value; if (x !== "") { s += +x; n++; } }
+  const box = document.getElementById("result");
+  if (n < 10) { box.innerHTML = `<p>Svar på alle de ti påstandene for å se resultatet (${n}/10).</p>`; return ""; }
+  let msg;
+  if (s <= 10) msg = "Du ser ut til å ha et ganske balansert forhold til mobilen. Fortsett med det som fungerer.";
+  else if (s <= 20) msg = "Mobilen tar en del plass i hverdagen din. Noen små grep kan gi deg mer ro og tid. Prøv sju-dagersutfordringen under.";
+  else msg = "Mobilen ser ut til å styre ganske mye av hverdagen din. Det er svært vanlig, og det går an å endre. Start med én av dagene i utfordringen under.";
+  box.innerHTML = `<p><b>Din skår: ${s} av 30</b></p><p>${msg}</p><p class="note">Dette er et verktøy for egenrefleksjon, ikke en diagnose.</p>`;
+  let done = 0; for (let i = 1; i <= 7; i++) if (document.getElementById("c" + i).checked) done++;
+  return `Skår: ${s}/30\nReset-dager gjennomført: ${done}/7`;
+}
+Tool.init({ key: "mobilbevissthet", title: "Mobilbevissthet", onChange: score, summary: score });
+
+}
+</script>
+</body>
+</html>

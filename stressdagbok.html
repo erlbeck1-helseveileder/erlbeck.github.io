@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagbok for stresskoppen – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Dagbok for stresskoppen</h1>
+  <div class="tool-intro"><p class="lead">Bli bedre kjent med hva som fyller og tømmer stresskoppen din. Etter en uke ser du mønstrene tydeligere, og det blir lettere å vite hvor du kan gjøre små endringer.</p></div>
+
+  <div class="info">
+    <p><b>Stresskoppen:</b> Tenk deg at du har en kopp som fylles av alt som krever noe av deg, både store og små ting. Når koppen renner over, kjenner du stresset i kropp og sinn. Det du gjør for å hente deg inn, er som et hull i bunnen som tømmer koppen litt. Målet er ikke å fjerne alt stress, men å ha nok hull i koppen.</p>
+  </div>
+
+  <h2>Min stresskopp</h2>
+  <div class="card two" data-section="Min stresskopp">
+    <div class="field"><label for="cup-in">Hva fyller koppen min mest akkurat nå?</label><textarea id="cup-in" rows="4"></textarea></div>
+    <div class="field"><label for="cup-out">Hva tømmer koppen min? <span class="hint">Det som gir ro, glede eller hvile</span></label><textarea id="cup-out" rows="4"></textarea></div>
+  </div>
+
+  <h2>Dagbok i 7 dager</h2>
+  <p class="note">Fyll ut litt hver kveld. Det tar 2–3 minutter.</p>
+
+  <div class="card day" data-section="Dag 1" id="day1">
+    <h3>Dag 1 <span class="calc" id="d1-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d1-date">Dato</label><input type="date" id="d1-date"></div>
+      <div class="field range-field"><label for="d1-level">Stressnivå i dag</label><input type="range" id="d1-level" min="0" max="10" value="0"><output for="d1-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d1-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d1-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d1-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d1-body" rows="2"></textarea></div>
+      <div class="field"><label for="d1-did">Hva gjorde du?</label><textarea id="d1-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d1-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d1-help" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 2" id="day2">
+    <h3>Dag 2 <span class="calc" id="d2-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d2-date">Dato</label><input type="date" id="d2-date"></div>
+      <div class="field range-field"><label for="d2-level">Stressnivå i dag</label><input type="range" id="d2-level" min="0" max="10" value="0"><output for="d2-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d2-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d2-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d2-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d2-body" rows="2"></textarea></div>
+      <div class="field"><label for="d2-did">Hva gjorde du?</label><textarea id="d2-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d2-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d2-help" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 3" id="day3">
+    <h3>Dag 3 <span class="calc" id="d3-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d3-date">Dato</label><input type="date" id="d3-date"></div>
+      <div class="field range-field"><label for="d3-level">Stressnivå i dag</label><input type="range" id="d3-level" min="0" max="10" value="0"><output for="d3-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d3-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d3-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d3-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d3-body" rows="2"></textarea></div>
+      <div class="field"><label for="d3-did">Hva gjorde du?</label><textarea id="d3-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d3-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d3-help" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 4" id="day4">
+    <h3>Dag 4 <span class="calc" id="d4-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d4-date">Dato</label><input type="date" id="d4-date"></div>
+      <div class="field range-field"><label for="d4-level">Stressnivå i dag</label><input type="range" id="d4-level" min="0" max="10" value="0"><output for="d4-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d4-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d4-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d4-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d4-body" rows="2"></textarea></div>
+      <div class="field"><label for="d4-did">Hva gjorde du?</label><textarea id="d4-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d4-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d4-help" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 5" id="day5">
+    <h3>Dag 5 <span class="calc" id="d5-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d5-date">Dato</label><input type="date" id="d5-date"></div>
+      <div class="field range-field"><label for="d5-level">Stressnivå i dag</label><input type="range" id="d5-level" min="0" max="10" value="0"><output for="d5-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d5-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d5-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d5-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d5-body" rows="2"></textarea></div>
+      <div class="field"><label for="d5-did">Hva gjorde du?</label><textarea id="d5-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d5-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d5-help" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 6" id="day6">
+    <h3>Dag 6 <span class="calc" id="d6-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d6-date">Dato</label><input type="date" id="d6-date"></div>
+      <div class="field range-field"><label for="d6-level">Stressnivå i dag</label><input type="range" id="d6-level" min="0" max="10" value="0"><output for="d6-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d6-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d6-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d6-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d6-body" rows="2"></textarea></div>
+      <div class="field"><label for="d6-did">Hva gjorde du?</label><textarea id="d6-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d6-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d6-help" rows="2"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 7" id="day7">
+    <h3>Dag 7 <span class="calc" id="d7-calc"></span></h3>
+    <div class="two">
+      <div class="field"><label for="d7-date">Dato</label><input type="date" id="d7-date"></div>
+      <div class="field range-field"><label for="d7-level">Stressnivå i dag</label><input type="range" id="d7-level" min="0" max="10" value="0"><output for="d7-level"></output><div class="scale-ends"><span>ingen stress</span><span>maks</span></div></div>
+    </div>
+    <div class="field"><label for="d7-sit">Hva fylte stresskoppen i dag? <span class="hint">Situasjoner, krav, tanker</span></label><textarea id="d7-sit" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="d7-body">Hvordan reagerte kroppen? <span class="hint">Spenninger, hjertebank, uro, søvn …</span></label><textarea id="d7-body" rows="2"></textarea></div>
+      <div class="field"><label for="d7-did">Hva gjorde du?</label><textarea id="d7-did" rows="2"></textarea></div>
+    </div>
+    <div class="field"><label for="d7-help">Hva tømte koppen litt? <span class="hint">Pauser, tur, en god samtale, pust …</span></label><textarea id="d7-help" rows="2"></textarea></div>
+  </div>
+
+  <h2>Uka mi</h2>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <h3 style="margin-top:18px">Stressnivå per dag</h3>
+    <div class="bars" id="week"></div>
+  </div>
+
+  <h2>Refleksjon etter uka</h2>
+  <div class="card" data-section="Refleksjon">
+    <div class="field"><label for="r1">Hva fylte koppen oftest denne uka?</label><textarea id="r1" rows="2"></textarea></div>
+    <div class="field"><label for="r2">Hva hjalp mest for å tømme den?</label><textarea id="r2" rows="2"></textarea></div>
+    <div class="field"><label for="r3">Én ting jeg vil gjøre mer av neste uke:</label><textarea id="r3" rows="2"></textarea></div>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+function summary() {
+  const vals = [];
+  const rows = [];
+  for (let i = 1; i <= 7; i++) {
+    const r = document.getElementById("d" + i + "-level");
+    const used = ["date", "sit", "body", "did", "help"].some(k => document.getElementById("d" + i + "-" + k).value.trim()) || +r.value > 0;
+    const v = +r.value;
+    if (used) vals.push(v);
+    const col = v >= 7 ? "#c4506f" : v >= 4 ? "#e9b417" : "#5fa83a";
+    rows.push(`<div class="bar-row"><span>Dag ${i}</span><div class="bar-track"><div class="bar-fill" style="width:${used ? v * 10 : 0}%;background:${col}"></div></div><span>${used ? v : "–"}</span></div>`);
+  }
+  document.getElementById("week").innerHTML = rows.join("");
+  const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : "–";
+  const hi = vals.length ? Math.max(...vals) : "–";
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${vals.length}/7</b><span>dager fylt ut</span></div>` +
+    `<div class="stat"><b>${avg}</b><span>snitt stressnivå</span></div>` +
+    `<div class="stat"><b>${hi}</b><span>høyeste nivå</span></div>`;
+  return vals.length ? `Dager fylt ut: ${vals.length}/7\nSnitt stressnivå: ${avg}\nHøyeste: ${hi}` : "";
+}
+Tool.init({ key: "stressdagbok", title: "Dagbok for stresskoppen", onChange: summary, summary });
+
+}
+</script>
+</body>
+</html>

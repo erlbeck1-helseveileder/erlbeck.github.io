@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tankeskjema – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Tankeskjema</h1>
+  <div class="tool-intro"><p class="lead">Et verktøy for å fange opp tanker som stresser deg eller tynger deg, og øve på å se situasjonen fra flere sider.</p></div>
+
+  <div class="info">
+    <p>Tanker er ikke fakta. Når vi er stresset eller lei oss, blir tankene ofte strengere og mer svart-hvitt enn virkeligheten. Skjemaet hjelper deg å stoppe opp, se tanken utenfra og finne en mer balansert måte å se situasjonen på.</p>
+  </div>
+
+  <h2>Nytt skjema</h2>
+  <div class="card" data-nosave>
+    <div class="field"><label for="t-sit">1. Situasjon <span class="hint">Hva skjedde? Hvor, når og med hvem?</span></label><textarea id="t-sit" rows="2"></textarea></div>
+    <div class="field"><label for="t-auto">2. Automatisk tanke <span class="hint">Hva sa du til deg selv der og da?</span></label><textarea id="t-auto" rows="2"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="t-feel">3. Følelse <span class="hint">f.eks. engstelig, skamfull, sint</span></label><input type="text" id="t-feel"></div>
+      <div class="field range-field"><label for="t-before">Hvor sterk var følelsen?</label><input type="range" id="t-before" min="0" max="10" value="5"><output for="t-before"></output><div class="scale-ends"><span>svak</span><span>sterk</span></div></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="t-for">4. Hva taler for at tanken stemmer? <span class="hint">Bare fakta, ikke tolkninger</span></label><textarea id="t-for" rows="3"></textarea></div>
+      <div class="field"><label for="t-against">5. Hva taler mot? <span class="hint">Hva ville du sagt til en venn i samme situasjon?</span></label><textarea id="t-against" rows="3"></textarea></div>
+    </div>
+    <div class="field"><label for="t-balanced">6. En mer balansert tanke <span class="hint">Noe som er både sant og vennlig</span></label><textarea id="t-balanced" rows="2"></textarea></div>
+    <div class="field range-field"><label for="t-after">7. Hvor sterk er følelsen nå?</label><input type="range" id="t-after" min="0" max="10" value="5"><output for="t-after"></output><div class="scale-ends"><span>svak</span><span>sterk</span></div></div>
+    <button class="btn" id="add" type="button">Lagre skjemaet</button>
+  </div>
+
+  <h2>Mine lagrede skjemaer</h2>
+  <div class="card" id="log"></div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+<script>
+{
+
+const log = Tool.list({
+  key: "tankeskjema", title: "Tankeskjemaer",
+  listEl: document.getElementById("log"),
+  fields: ["t-sit", "t-auto", "t-feel", "t-before", "t-for", "t-against", "t-balanced", "t-after"],
+  render: (it, e) => {
+    const d = (+it["t-before"]) - (+it["t-after"]);
+    return (it["t-sit"] ? `<p><b>Situasjon:</b> ${e(it["t-sit"])}</p>` : "")
+      + (it["t-auto"] ? `<p><b>Tanke:</b> «${e(it["t-auto"])}»</p>` : "")
+      + (it["t-balanced"] ? `<p><b>Balansert tanke:</b> «${e(it["t-balanced"])}»</p>` : "")
+      + `<p><span class="pill" style="background:${d > 0 ? "#5fa83a" : "#8a8f5a"}">${e(it["t-feel"] || "Følelse")}: ${e(it["t-before"])} → ${e(it["t-after"])}</span></p>`;
+  }
+});
+document.getElementById("add").onclick = () => {
+  if (!document.getElementById("t-auto").value.trim() && !document.getElementById("t-sit").value.trim()) { alert("Skriv minst situasjonen eller tanken først."); return; }
+  log.add();
+};
+Tool.init({ key: "tankeskjema", title: "Tankeskjema" });
+
+}
+</script>
+</body>
+</html>
