@@ -5,7 +5,22 @@
  */
 (function () {
   const MAX = 10;
-  const SIZE = 520, C = SIZE / 2, R = 190;
+  const SIZE = 520, C = SIZE / 2, R = 180;
+
+  // Enkle strek-ikoner (24×24)
+  const ICONS = {
+    helse: '<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 8 2.3C20 15.4 12 20 12 20z"/><path d="M5.5 12h3l1.5-3 2.2 5.5 1.6-3.5h4.7"/>',
+    smil: '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 14a4.3 4.3 0 0 0 7.4 0"/><path d="M9 9.5v.5M15 9.5v.5"/>',
+    energi: '<path d="M13.5 2.5L5.5 13.5h5.5l-1 8 8-11h-5.5z"/>',
+    lop: '<circle cx="15.5" cy="4.5" r="1.8"/><path d="M8 9.5l3.5-2 3 1.5 1.5 3.5h3.5"/><path d="M14.5 9l-2.5 5 3.5 2.5-1 5"/><path d="M12 14l-2.5 3.5H5"/>',
+    person: '<circle cx="12" cy="8" r="3.5"/><path d="M6 20.5v-2a6 6 0 0 1 12 0v2"/>',
+    mane: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10z"/><path d="M16.5 4v3M15 5.5h3M19.5 9v2M18.5 10h2"/>',
+    ro: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v6"/><path d="M7 12.5l5-3 5 3"/><path d="M5 19.5c2.5-2.5 4.5-3.5 7-3.5s4.5 1 7 3.5"/><path d="M4 19.5h16"/>',
+    sosial: '<circle cx="12" cy="7.5" r="2.5"/><circle cx="5.5" cy="9.5" r="2"/><circle cx="18.5" cy="9.5" r="2"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M2.5 18a3.2 3.2 0 0 1 4.5-3.3M21.5 18a3.2 3.2 0 0 0-4.5-3.3"/>',
+    sko: '<path d="M2.5 17.5h17.5a1.5 1.5 0 0 0 1.5-1.5c0-2-2.5-3-5.5-3.7l-2.5-4.8-3 1.2-1.5 2.3-6.5-1.5z"/><path d="M10 10.5l1.5 1.5M12 9l1.5 1.5"/>',
+    mat: '<path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 12.5c0-3 1.5-5.5 4.5-6.5M12.5 12.5c.5-2 2-3.5 4.5-4"/><circle cx="7" cy="10" r="1.5"/>'
+  };
+
 
   function store(key) {
     return {
@@ -45,46 +60,67 @@
     const pt = (i, v) => [C + Math.cos(angle(i)) * R * v / MAX, C + Math.sin(angle(i)) * R * v / MAX];
 
     /* ---------- SVG ---------- */
-    const svg = el("svg", { viewBox: `-85 0 ${SIZE + 170} ${SIZE}`, role: "img", "aria-label": cfg.title });
+    const RING = R + 30;
+    const VB = [-115, -45, SIZE + 230, SIZE + 95];
+    const svg = el("svg", { viewBox: VB.join(" "), role: "img", "aria-label": cfg.title });
     document.getElementById("wheel").appendChild(svg);
 
-    // sektorer i farge (svak bakgrunn)
+    // ringer 1–10 (stiplet) og tall
+    for (let v = 1; v <= MAX; v++) {
+      el("circle", { cx: C, cy: C, r: R * v / MAX, fill: "none", stroke: "#b9c2bd", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+    }
+    // skillelinjer mellom områdene
+    cfg.areas.forEach((a, i) => {
+      const b = angle(i) + Math.PI / n;
+      el("line", { x1: C, y1: C, x2: C + Math.cos(b) * RING, y2: C + Math.sin(b) * RING, stroke: "#c9cfcc" }, svg);
+    });
+    for (let v = 1; v <= MAX; v++) {
+      el("text", { x: C, y: C - R * v / MAX + 4, "text-anchor": "middle", "font-size": 10, fill: "#4a5560", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, svg).textContent = v;
+    }
+    // farget ytterring, ikon og navn
     cfg.areas.forEach((a, i) => {
       const a0 = angle(i) - Math.PI / n, a1 = angle(i) + Math.PI / n;
-      const d = `M${C},${C} L${C + Math.cos(a0) * R},${C + Math.sin(a0) * R} A${R},${R} 0 0 1 ${C + Math.cos(a1) * R},${C + Math.sin(a1) * R} Z`;
-      el("path", { d, fill: a.color, "fill-opacity": 0.09 }, svg);
-    });
-    // ringer
-    for (let v = 2; v <= MAX; v += 2) {
-      el("circle", { cx: C, cy: C, r: R * v / MAX, fill: "none", stroke: "#dfe5e2", "stroke-width": v === MAX ? 1.5 : 1 }, svg);
-      el("text", { x: C + 4, y: C - R * v / MAX + 12, "font-size": 10, fill: "#9aa6a1" }, svg).textContent = v;
-    }
-    // eiker og etiketter
-    cfg.areas.forEach((a, i) => {
-      const [x, y] = pt(i, MAX);
-      el("line", { x1: C, y1: C, x2: x, y2: y, stroke: "#dfe5e2" }, svg);
-      const [lx, ly] = pt(i, MAX + 1.4);
+      el("path", {
+        d: `M${C + Math.cos(a0) * RING},${C + Math.sin(a0) * RING} A${RING},${RING} 0 0 1 ${C + Math.cos(a1) * RING},${C + Math.sin(a1) * RING}`,
+        fill: "none", stroke: a.color, "stroke-width": 11
+      }, svg);
+      const ix = C + Math.cos(angle(i)) * RING, iy = C + Math.sin(angle(i)) * RING;
+      el("circle", { cx: ix, cy: iy, r: 25, fill: a.color, stroke: "#fff", "stroke-width": 3 }, svg);
+      if (a.icon && ICONS[a.icon]) {
+        const g = el("g", { transform: `translate(${ix - 14},${iy - 14}) scale(${28 / 24})`, fill: "none", stroke: "#fff", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+        g.innerHTML = ICONS[a.icon];
+      }
+      const LR = RING + 40;
+      const lx = C + Math.cos(angle(i)) * LR, ly = C + Math.sin(angle(i)) * LR;
+      const cosA = Math.cos(angle(i));
       const t = el("text", {
-        x: lx, y: ly, "text-anchor": Math.abs(lx - C) < 8 ? "middle" : (lx > C ? "start" : "end"),
-        "dominant-baseline": "middle", "font-size": 14, fill: "#23302c"
+        x: lx, y: ly, "text-anchor": Math.abs(cosA) < 0.3 ? "middle" : (cosA > 0 ? "start" : "end"),
+        "dominant-baseline": "middle", "font-size": 17, "font-weight": 700, fill: a.color
       }, svg);
       const words = a.name.split(" ");
-      if (words.length > 1 && a.name.length > 12) {
-        const half = Math.ceil(words.length / 2);
-        [words.slice(0, half).join(" "), words.slice(half).join(" ")].forEach((line, k) => {
-          const ts = el("tspan", { x: lx, dy: k === 0 ? "-0.55em" : "1.15em" }, t);
-          ts.textContent = line;
-        });
-      } else t.textContent = a.name;
+      let lines = [a.name];
+      if (a.name.length > 13 && words.length > 1) {
+        let best = 1, diff = 1e9;
+        for (let k = 1; k < words.length; k++) {
+          const d = Math.abs(words.slice(0, k).join(" ").length - words.slice(k).join(" ").length);
+          if (d < diff) { diff = d; best = k; }
+        }
+        lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+      }
+      const sinA = Math.sin(angle(i));
+      const shift = sinA < -0.9 ? -(lines.length - 1) * 1.15 : (sinA > 0.9 ? 0 : -(lines.length - 1) * 0.575);
+      lines.forEach((line, k) => {
+        el("tspan", { x: lx, dy: (k === 0 ? shift : 1.15) + "em" }, t).textContent = line;
+      });
     });
 
     const desiredPoly = el("polygon", { fill: "none", stroke: "#c4506f", "stroke-width": 2.5, "stroke-dasharray": "7 5" }, svg);
-    const nowPoly = el("polygon", { fill: "#4f6130", "fill-opacity": 0.18, stroke: "#4f6130", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+    const nowPoly = el("polygon", { fill: "#1d3a6e", "fill-opacity": 0.14, stroke: "#1d3a6e", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
     const desiredDots = [], nowDots = [];
-    cfg.areas.forEach((a, i) => {
+    cfg.areas.forEach(() => {
       desiredDots.push(el("circle", { r: 8, fill: "#fff", stroke: "#c4506f", "stroke-width": 3, cursor: "grab" }, svg));
     });
-    cfg.areas.forEach((a, i) => {
+    cfg.areas.forEach((a) => {
       nowDots.push(el("circle", { r: 10, fill: a.color, stroke: "#fff", "stroke-width": 3, cursor: "grab" }, svg));
     });
 
@@ -158,8 +194,9 @@
     // Dra prikker
     let drag = null;
     function svgPoint(e) {
-      const r = svg.getBoundingClientRect();
-      return [(e.clientX - r.left) * (SIZE + 170) / r.width - 85, (e.clientY - r.top) * SIZE / r.height];
+      const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      const q = p.matrixTransform(svg.getScreenCTM().inverse());
+      return [q.x, q.y];
     }
     function startDrag(i, which) {
       return e => {

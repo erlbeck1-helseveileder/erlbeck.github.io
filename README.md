@@ -5,7 +5,7 @@ Nettsiden publiseres med GitHub Pages: https://erlbeck1-helseveileder.github.io/
 ## Sider
 - `index.html` – forside med om meg, verktøyoversikt og kontakt
 - `helsehjul.html` – Helsehjulet (8 helseområder, nå og ønsket nivå)
-- `livshjul.html` – Livshjulet (8 livsområder, nå og ønsket nivå)
+- `livshjul.html` – Livshjulet (5 livsstilsområder, nå og ønsket nivå)
 - `refleksjon.html` – refleksjons- og utviklingsoppgaver
 - `assets/style.css` – farger og utseende
 - `assets/wheel.js` – koden for hjulene
