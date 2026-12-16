@@ -338,3 +338,4 @@ input[type=time], input[type=date], input[type=number], select {
 .st-btn { height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 1.3rem; color: var(--accent); cursor: pointer; }
 .st-btn:hover { border-color: var(--accent); }
 details.other summary { cursor: pointer; color: var(--accent); font-size: .9rem; margin: 4px 0; }
+.field label.check { font-weight: normal; margin-bottom: 0; }
