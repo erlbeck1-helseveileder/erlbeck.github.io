@@ -78,11 +78,11 @@
       } else t.textContent = a.name;
     });
 
-    const desiredPoly = el("polygon", { fill: "none", stroke: "#d98b5f", "stroke-width": 2.5, "stroke-dasharray": "7 5" }, svg);
-    const nowPoly = el("polygon", { fill: "#2f7a68", "fill-opacity": 0.18, stroke: "#2f7a68", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+    const desiredPoly = el("polygon", { fill: "none", stroke: "#c4506f", "stroke-width": 2.5, "stroke-dasharray": "7 5" }, svg);
+    const nowPoly = el("polygon", { fill: "#4f6130", "fill-opacity": 0.18, stroke: "#4f6130", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
     const desiredDots = [], nowDots = [];
     cfg.areas.forEach((a, i) => {
-      desiredDots.push(el("circle", { r: 8, fill: "#fff", stroke: "#d98b5f", "stroke-width": 3, cursor: "grab" }, svg));
+      desiredDots.push(el("circle", { r: 8, fill: "#fff", stroke: "#c4506f", "stroke-width": 3, cursor: "grab" }, svg));
     });
     cfg.areas.forEach((a, i) => {
       nowDots.push(el("circle", { r: 10, fill: a.color, stroke: "#fff", "stroke-width": 3, cursor: "grab" }, svg));
