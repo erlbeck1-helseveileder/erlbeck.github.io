@@ -218,7 +218,9 @@ footer.site { text-align: center; color: var(--muted); font-size: .85rem; paddin
 .benefits li { padding: 5px 0 5px 30px; position: relative; }
 .benefits li::before { content: "✓"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
 .free { display: block; margin-top: 10px; font-size: .8rem; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
-.about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 26px; align-items: center; }
+.about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 26px; align-items: start; }
+.about .photos { position: sticky; top: 90px; }
+@media (max-width: 760px) { .about .photos { position: static; } }
 .about .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .about .photos img { width: 100%; height: 260px; object-fit: cover; border-radius: var(--radius); display: block; }
 .about .photos img.wide { grid-column: 1 / 3; height: 220px; object-position: 50% 60%; }
