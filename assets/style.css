@@ -222,8 +222,8 @@ footer.site { text-align: center; color: var(--muted); font-size: .85rem; paddin
 .about .photos { position: sticky; top: 90px; }
 @media (max-width: 760px) { .about .photos { position: static; } }
 .about .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.about .photos img { width: 100%; height: 260px; object-fit: cover; border-radius: var(--radius); display: block; }
-.about .photos img.wide { grid-column: 1 / 3; height: 220px; object-position: 50% 60%; }
+.about .photos img { width: 100%; height: 260px; object-fit: cover; object-position: 50% 25%; border-radius: var(--radius); display: block; }
+.about .photos img.wide { grid-column: 1 / 3; height: 240px; object-position: 50% 55%; }
 .banner { position: relative; border-radius: var(--radius); overflow: hidden; margin-top: 40px; }
 .banner img { width: 100%; height: 320px; object-fit: cover; display: block; }
 .banner .over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 30px 40px; background: linear-gradient(90deg, rgba(20,28,15,.65), rgba(20,28,15,0) 75%); color: #fff; }
