@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alkohol- og rusvaner – Louise Helseveileder</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/kode.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">Louise <span>· Helseveileder</span></a>
+    <nav>
+      <a href="index.html#om-meg">Om meg</a>
+      <a href="verktoy.html" class="active">Verktøy</a>
+      <a href="helsehjul.html">Helsehjul</a>
+      <a href="livshjul.html">Livshjul</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="note no-print"><a href="verktoy.html">← Alle verktøy</a></p>
+  <h1>Alkohol- og rusvaner</h1>
+  <div class="tool-intro"><p class="lead">Registrer hvor mye du drikker i en uke, regn ut alkoholenhetene og bli bevisst på hva som påvirker vanene dine. Verktøyet er til egenrefleksjon og samtale, ikke til diagnose.</p><p class="note">Alt du skriver, blir bare lagret på din egen enhet.</p></div>
+
+  <div class="info">
+    <p>Formålet er å gi deg et ærlig og fordomsfritt bilde av hvor mye og når du drikker. Mange blir overrasket når de ser tallene samlet. Det gir et godt grunnlag for å bestemme selv hva du vil endre.</p>
+    <p><b>Én alkoholenhet</b> er omtrent 12 gram ren alkohol. Det tilsvarer omtrent en liten flaske pils (33 cl), ett glass vin (12 cl) eller 4 cl brennevin. Verktøyet regner ut enhetene for deg.</p>
+  </div>
+
+  <h2>1. Mine mål</h2>
+  <div class="card two" data-section="Mål">
+    <div class="field"><label for="g-week">Maks antall enheter per uke</label><input type="number" id="g-week"></div>
+    <div class="field"><label for="g-free">Antall alkoholfrie dager per uke</label><input type="number" id="g-free"></div>
+    <div class="field"><label for="g-occ">Maks antall enheter per anledning</label><input type="number" id="g-occ"></div>
+    <div class="field"><label for="g-why">Hvorfor er dette viktig for meg?</label><textarea id="g-why" rows="2"></textarea></div>
+  </div>
+
+  <h2>2. Registrering i sju dager</h2>
+  <p class="note">Bruk + og − for hver drikkeenhet. Det er lettest å registrere fortløpende, eller samme kveld.</p>
+
+  <div class="card day" data-section="Dag 1">
+    <h3>Dag 1 <span class="calc" id="d1-calc"></span></h3>
+    <div class="field"><label for="d1-date">Dato</label><input type="date" id="d1-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d1-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d1-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d1-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d1-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d1-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d1-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d1-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d1-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d1-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d1-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d1-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d1-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d1-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d1-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d1-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d1-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d1-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d1-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d1-ocl">Mengde per enhet (cl)</label><input type="number" id="d1-ocl"></div>
+        <div class="field"><label for="d1-opct">Alkoholprosent</label><input type="number" id="d1-opct"></div>
+        <div class="field"><label for="d1-on">Antall</label><input type="number" id="d1-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d1-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d1-crave" min="0" max="10" value="0"><output for="d1-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d1-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d1-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d1-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d1-other" rows="1"></textarea></div>
+    <div class="field"><label for="d1-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d1-feel" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 2">
+    <h3>Dag 2 <span class="calc" id="d2-calc"></span></h3>
+    <div class="field"><label for="d2-date">Dato</label><input type="date" id="d2-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d2-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d2-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d2-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d2-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d2-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d2-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d2-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d2-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d2-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d2-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d2-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d2-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d2-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d2-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d2-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d2-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d2-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d2-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d2-ocl">Mengde per enhet (cl)</label><input type="number" id="d2-ocl"></div>
+        <div class="field"><label for="d2-opct">Alkoholprosent</label><input type="number" id="d2-opct"></div>
+        <div class="field"><label for="d2-on">Antall</label><input type="number" id="d2-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d2-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d2-crave" min="0" max="10" value="0"><output for="d2-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d2-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d2-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d2-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d2-other" rows="1"></textarea></div>
+    <div class="field"><label for="d2-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d2-feel" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 3">
+    <h3>Dag 3 <span class="calc" id="d3-calc"></span></h3>
+    <div class="field"><label for="d3-date">Dato</label><input type="date" id="d3-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d3-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d3-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d3-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d3-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d3-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d3-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d3-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d3-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d3-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d3-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d3-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d3-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d3-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d3-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d3-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d3-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d3-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d3-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d3-ocl">Mengde per enhet (cl)</label><input type="number" id="d3-ocl"></div>
+        <div class="field"><label for="d3-opct">Alkoholprosent</label><input type="number" id="d3-opct"></div>
+        <div class="field"><label for="d3-on">Antall</label><input type="number" id="d3-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d3-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d3-crave" min="0" max="10" value="0"><output for="d3-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d3-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d3-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d3-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d3-other" rows="1"></textarea></div>
+    <div class="field"><label for="d3-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d3-feel" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 4">
+    <h3>Dag 4 <span class="calc" id="d4-calc"></span></h3>
+    <div class="field"><label for="d4-date">Dato</label><input type="date" id="d4-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d4-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d4-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d4-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d4-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d4-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d4-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d4-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d4-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d4-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d4-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d4-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d4-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d4-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d4-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d4-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d4-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d4-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d4-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d4-ocl">Mengde per enhet (cl)</label><input type="number" id="d4-ocl"></div>
+        <div class="field"><label for="d4-opct">Alkoholprosent</label><input type="number" id="d4-opct"></div>
+        <div class="field"><label for="d4-on">Antall</label><input type="number" id="d4-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d4-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d4-crave" min="0" max="10" value="0"><output for="d4-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d4-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d4-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d4-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d4-other" rows="1"></textarea></div>
+    <div class="field"><label for="d4-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d4-feel" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 5">
+    <h3>Dag 5 <span class="calc" id="d5-calc"></span></h3>
+    <div class="field"><label for="d5-date">Dato</label><input type="date" id="d5-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d5-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d5-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d5-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d5-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d5-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d5-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d5-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d5-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d5-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d5-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d5-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d5-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d5-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d5-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d5-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d5-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d5-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d5-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d5-ocl">Mengde per enhet (cl)</label><input type="number" id="d5-ocl"></div>
+        <div class="field"><label for="d5-opct">Alkoholprosent</label><input type="number" id="d5-opct"></div>
+        <div class="field"><label for="d5-on">Antall</label><input type="number" id="d5-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d5-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d5-crave" min="0" max="10" value="0"><output for="d5-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d5-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d5-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d5-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d5-other" rows="1"></textarea></div>
+    <div class="field"><label for="d5-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d5-feel" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 6">
+    <h3>Dag 6 <span class="calc" id="d6-calc"></span></h3>
+    <div class="field"><label for="d6-date">Dato</label><input type="date" id="d6-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d6-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d6-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d6-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d6-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d6-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d6-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d6-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d6-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d6-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d6-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d6-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d6-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d6-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d6-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d6-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d6-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d6-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d6-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d6-ocl">Mengde per enhet (cl)</label><input type="number" id="d6-ocl"></div>
+        <div class="field"><label for="d6-opct">Alkoholprosent</label><input type="number" id="d6-opct"></div>
+        <div class="field"><label for="d6-on">Antall</label><input type="number" id="d6-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d6-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d6-crave" min="0" max="10" value="0"><output for="d6-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d6-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d6-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d6-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d6-other" rows="1"></textarea></div>
+    <div class="field"><label for="d6-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d6-feel" rows="1"></textarea></div>
+  </div>
+  <div class="card day" data-section="Dag 7">
+    <h3>Dag 7 <span class="calc" id="d7-calc"></span></h3>
+    <div class="field"><label for="d7-date">Dato</label><input type="date" id="d7-date"></div>
+    <div class="steppers"><div class="stepper"><span>Øl / cider 0,33 l</span><button type="button" class="st-btn" data-t="d7-ol33" data-d="-1" aria-label="Færre Øl / cider 0,33 l">−</button><input type="number" min="0" id="d7-ol33" data-label="Øl / cider 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d7-ol33" data-d="1" aria-label="Flere Øl / cider 0,33 l">+</button></div><div class="stepper"><span>Øl 0,5 l</span><button type="button" class="st-btn" data-t="d7-ol50" data-d="-1" aria-label="Færre Øl 0,5 l">−</button><input type="number" min="0" id="d7-ol50" data-label="Øl 0,5 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d7-ol50" data-d="1" aria-label="Flere Øl 0,5 l">+</button></div><div class="stepper"><span>Vin, glass 15 cl</span><button type="button" class="st-btn" data-t="d7-vin" data-d="-1" aria-label="Færre Vin, glass 15 cl">−</button><input type="number" min="0" id="d7-vin" data-label="Vin, glass 15 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d7-vin" data-d="1" aria-label="Flere Vin, glass 15 cl">+</button></div><div class="stepper"><span>Vin, lite glass 12 cl</span><button type="button" class="st-btn" data-t="d7-vin12" data-d="-1" aria-label="Færre Vin, lite glass 12 cl">−</button><input type="number" min="0" id="d7-vin12" data-label="Vin, lite glass 12 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d7-vin12" data-d="1" aria-label="Flere Vin, lite glass 12 cl">+</button></div><div class="stepper"><span>Brennevin 4 cl</span><button type="button" class="st-btn" data-t="d7-bren" data-d="-1" aria-label="Færre Brennevin 4 cl">−</button><input type="number" min="0" id="d7-bren" data-label="Brennevin 4 cl" inputmode="numeric"><button type="button" class="st-btn" data-t="d7-bren" data-d="1" aria-label="Flere Brennevin 4 cl">+</button></div><div class="stepper"><span>Rusbrus 0,33 l</span><button type="button" class="st-btn" data-t="d7-rusb" data-d="-1" aria-label="Færre Rusbrus 0,33 l">−</button><input type="number" min="0" id="d7-rusb" data-label="Rusbrus 0,33 l" inputmode="numeric"><button type="button" class="st-btn" data-t="d7-rusb" data-d="1" aria-label="Flere Rusbrus 0,33 l">+</button></div></div>
+    <details class="other"><summary>Annen drikk (skriv inn selv)</summary>
+      <div class="two">
+        <div class="field"><label for="d7-ocl">Mengde per enhet (cl)</label><input type="number" id="d7-ocl"></div>
+        <div class="field"><label for="d7-opct">Alkoholprosent</label><input type="number" id="d7-opct"></div>
+        <div class="field"><label for="d7-on">Antall</label><input type="number" id="d7-on"></div>
+      </div>
+    </details>
+    <div class="two" style="margin-top:8px">
+      <div class="field range-field"><label for="d7-crave">Sug eller lyst i løpet av dagen</label><input type="range" id="d7-crave" min="0" max="10" value="0"><output for="d7-crave"></output><div class="scale-ends"><span>ingen</span><span>veldig sterk</span></div></div>
+      <div class="field"><label for="d7-sit">Situasjon <span class="hint">Hvor, med hvem, hva skjedde før?</span></label><textarea id="d7-sit" rows="1"></textarea></div>
+    </div>
+    <div class="field"><label for="d7-other">Andre rusmidler (hva og hvor mye) <span class="hint">Fylles bare ut hvis det er aktuelt</span></label><textarea id="d7-other" rows="1"></textarea></div>
+    <div class="field"><label for="d7-feel">Hvordan hadde du det før, under og etter?</label><textarea id="d7-feel" rows="1"></textarea></div>
+  </div>
+
+  <h2>3. Uka mi</h2>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <h3 style="margin-top:18px">Enheter per dag</h3>
+    <div class="bars" id="week"></div>
+    <div class="bars" id="goals" style="margin-top:14px"></div>
+  </div>
+
+  <h2>4. Fordeler og ulemper</h2>
+  <div class="card" data-section="Fordeler og ulemper">
+    <p class="note">Det er helt normalt å ha blandede følelser for endring. Å skrive ned begge sider gjør det lettere å se hva som er viktigst for deg.</p>
+    <div class="two">
+      <div class="field"><label for="b1">Det jeg liker med å drikke som nå</label><textarea id="b1" rows="3"></textarea></div>
+      <div class="field"><label for="b2">Det jeg ikke liker med å drikke som nå <span class="hint">helse, søvn, økonomi, relasjoner, jobb …</span></label><textarea id="b2" rows="3"></textarea></div>
+      <div class="field"><label for="b3">Det som kan bli bedre hvis jeg endrer</label><textarea id="b3" rows="3"></textarea></div>
+      <div class="field"><label for="b4">Det som kan bli vanskelig hvis jeg endrer</label><textarea id="b4" rows="3"></textarea></div>
+    </div>
+    <div class="field range-field"><label for="b-ready">Hvor viktig er det for deg å endre noe nå?</label><input type="range" id="b-ready" min="0" max="10" value="5"><output for="b-ready"></output><div class="scale-ends"><span>ikke viktig</span><span>svært viktig</span></div></div>
+    <div class="field range-field"><label for="b-conf">Hvor sikker er du på at du klarer det?</label><input type="range" id="b-conf" min="0" max="10" value="5"><output for="b-conf"></output><div class="scale-ends"><span>ikke sikker</span><span>helt sikker</span></div></div>
+  </div>
+
+  <h2>5. Situasjoner og strategier</h2>
+  <div class="card" data-section="Situasjoner og strategier">
+    <div class="field"><label for="s1">Når og hvor drikker du mest? <span class="hint">Dager, steder, personer, følelser</span></label><textarea id="s1" rows="2"></textarea></div>
+    <div class="field"><label for="s2">Hva kan du gjøre i stedet i disse situasjonene? <span class="hint">Alkoholfritt alternativ, gå tidligere, avtale med noen, gjøre noe annet</span></label><textarea id="s2" rows="2"></textarea></div>
+    <div class="field"><label for="s3">Hvis … så …-planer <span class="hint">Eksempel: «Hvis jeg får lyst på vin etter jobb, så tar jeg en tur og lager en god alkoholfri drink.»</span></label><textarea id="s3" rows="3"></textarea></div>
+    <div class="field"><label for="s4">Hvem kan støtte deg?</label><textarea id="s4" rows="2"></textarea></div>
+  </div>
+
+  <div class="info" style="margin-top:22px">
+    <p><b>Trenger du noen å snakke med?</b> RUSinfo, tidligere Rustelefonen, er den nasjonale hjelpetelefonen om rus i Norge. Du kan ringe <a href="tel:08588">08588</a> eller gå inn på <a href="https://rusinfo.no">rusinfo.no</a>. Du kan også snakke med fastlegen din. Ved akutt fare, ring 113.</p>
+    <p><b>Viktig:</b> Hvis du har drukket mye hver dag over tid, bør du snakke med lege før du slutter brått. Abstinenser kan være farlige og bør følges opp av helsepersonell.</p>
+  </div>
+
+
+  <span class="saved" id="saved">✓ Lagret i nettleseren</span>
+  <div class="actions">
+    <button class="btn" id="btn-print">Skriv ut / lagre som PDF</button>
+    <button class="btn secondary" id="btn-email">Send på e-post</button>
+    <button class="btn secondary" id="btn-download">Last ned som tekstfil</button>
+    <button class="btn subtle" id="btn-reset">Nullstill</button>
+  </div>
+  <p class="note no-print">Svarene lagres i nettleseren din på denne enheten, så du kan fortsette senere. Bruker du en annen telefon eller PC, starter du på nytt der.</p>
+
+  <p class="closing">Små steg, varig endring.</p>
+</main>
+<footer class="site">
+  Verktøyene lagrer svarene dine bare i din egen nettleser. Ingenting sendes noe sted før du selv velger det.
+</footer>
+<script>window.SITE_EMAIL = "erlbeck1@gmail.com";</script>
+<script src="assets/tool.js"></script>
+
+<script>
+{
+
+const DR = [["ol33", "Øl / cider 0,33 l", 33, 4.5], ["ol50", "Øl 0,5 l", 50, 4.5], ["vin", "Vin, glass 15 cl", 15, 12.5], ["vin12", "Vin, lite glass 12 cl", 12, 12], ["bren", "Brennevin 4 cl", 4, 40], ["rusb", "Rusbrus 0,33 l", 33, 4.7]];
+// 1 enhet = 12 g ren alkohol; tetthet etanol 0,789 g/ml
+const units = (cl, pct) => cl * 10 * (pct / 100) * 0.789 / 12;
+const val = id => +document.getElementById(id).value || 0;
+function dayUnits(i) {
+  let u = 0;
+  DR.forEach(([k, n, cl, p]) => u += val(`d${i}-${k}`) * units(cl, p));
+  u += val(`d${i}-on`) * units(val(`d${i}-ocl`), val(`d${i}-opct`));
+  return u;
+}
+function dayUsed(i) {
+  return document.getElementById(`d${i}-date`).value || ["sit", "other", "feel"].some(k => document.getElementById(`d${i}-${k}`).value.trim()) || DR.some(([k]) => document.getElementById(`d${i}-${k}`).value !== "");
+}
+function calc() {
+  let tot = 0, free = 0, reg = 0, max = 0, rows = [];
+  for (let i = 1; i <= 7; i++) {
+    const u = dayUnits(i), used = dayUsed(i) || u > 0;
+    const el = document.getElementById(`d${i}-calc`);
+    if (used) { reg++; tot += u; if (u === 0) free++; max = Math.max(max, u); }
+    el.textContent = used ? (u > 0 ? u.toFixed(1).replace(".", ",") + " enheter" : "Alkoholfri dag ✓") : "";
+    rows.push(`<div class="bar-row"><span>Dag ${i}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, u / 10 * 100)}%;background:${u > (val("g-occ") || 99) ? "#c4506f" : "#4f6130"}"></div></div><span>${used ? u.toFixed(1).replace(".", ",") : "–"}</span></div>`);
+  }
+  document.getElementById("week").innerHTML = rows.join("");
+  const f = x => x.toFixed(1).replace(".", ",");
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${reg}/7</b><span>dager registrert</span></div>` +
+    `<div class="stat"><b>${f(tot)}</b><span>enheter totalt</span></div>` +
+    `<div class="stat"><b>${free}</b><span>alkoholfrie dager</span></div>` +
+    `<div class="stat"><b>${f(max)}</b><span>høyeste på én dag</span></div>`;
+  const gw = val("g-week"), gf = val("g-free");
+  let g = "";
+  if (gw) g += `<div class="bar-row"><span>Mot ukemål</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, tot / gw * 100)}%;background:${tot > gw ? "#c4506f" : "#5fa83a"}"></div></div><span>${f(tot)}/${gw}</span></div>`;
+  if (gf) g += `<div class="bar-row"><span>Alkoholfrie dager</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, free / gf * 100)}%;background:${free >= gf ? "#5fa83a" : "#e9b417"}"></div></div><span>${free}/${gf}</span></div>`;
+  document.getElementById("goals").innerHTML = g;
+  return `Dager registrert: ${reg}/7\nEnheter totalt: ${f(tot)}\nAlkoholfrie dager: ${free}\nHøyeste på én dag: ${f(max)}` + (gw ? `\nUkemål: ${gw} enheter` : "") + (gf ? `\nMål alkoholfrie dager: ${gf}` : "");
+}
+document.querySelectorAll(".st-btn").forEach(b => b.onclick = () => {
+  const inp = document.getElementById(b.dataset.t);
+  inp.value = Math.max(0, (+inp.value || 0) + +b.dataset.d);
+  inp.dispatchEvent(new Event("input"));
+});
+Tool.init({ key: "alkohol-rusvaner", title: "Alkohol- og rusvaner", onChange: calc, summary: calc });
+
+}
+</script>
+</body>
+</html>

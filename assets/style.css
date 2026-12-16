@@ -331,3 +331,10 @@ input[type=time], input[type=date], input[type=number], select {
 .lib-item .tag { font-size: .75rem; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
 .plate-card { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
 @media (max-width: 600px) { .plate-card { grid-template-columns: 1fr; justify-items: center; } }
+.steppers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 18px; margin: 10px 0; }
+.stepper { display: grid; grid-template-columns: 1fr 40px 56px 40px; gap: 6px; align-items: center; font-size: .92rem; }
+.stepper input { text-align: center; padding: 7px 4px; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.st-btn { height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 1.3rem; color: var(--accent); cursor: pointer; }
+.st-btn:hover { border-color: var(--accent); }
+details.other summary { cursor: pointer; color: var(--accent); font-size: .9rem; margin: 4px 0; }
